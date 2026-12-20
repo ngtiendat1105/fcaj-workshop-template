@@ -1,59 +1,33 @@
 ---
-title: "Worklog Tuần 10"
-date: 2024-01-01
-weight: 2
+title: "Tuần 10 - Design System và tối ưu giao diện"
+date: 2026-11-16
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Thời gian** 16/11–22/11/2026
 
-### Mục tiêu tuần 10:
+### Mục tiêu
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Hoàn thiện Design System và Chat Workspace, kiểm thử giao diện responsive và xử lý lỗi build Next.js trên Amplify.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc cần triển khai trong tuần này
 
+**Nhật ký Word** Tuần 7 cùng khoảng ngày.
 
-### Kết quả đạt được tuần 10:
+Các ngày được phân theo đề cương tuần. Mốc đã xác nhận có nguồn đối chiếu.
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | Rà bố cục, màu và các luồng chat cần giữ khi đổi giao diện. | 16/11/2026 | 16/11/2026 | [PR #5 · Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5)<br>[PR #9 · Cập nhật giao diện](https://github.com/ngtiendat1105/Rag/pull/9) |
+| 3 | Làm mới Chat Workspace, bảng nguồn, trang chủ và giao diện tài khoản.<br>Sửa build Next.js SSR trên Amplify để xuất `.next`. | 17/11/2026 | 17/11/2026 | [PR #5 · Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5)<br>[PR #8 · Bảng nguồn](https://github.com/ngtiendat1105/Rag/pull/8)<br>[PR #9 · Cập nhật giao diện](https://github.com/ngtiendat1105/Rag/pull/9)<br>[PR #6 · Build Amplify](https://github.com/ngtiendat1105/Rag/pull/6) |
+| 4 | Rà tên tài liệu, đoạn trích và thao tác mở nguồn trên desktop và mobile. | 18/11/2026 | 18/11/2026 | [PR #5 · Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5)<br>[PR #8 · Bảng nguồn](https://github.com/ngtiendat1105/Rag/pull/8) |
+| 5 | Kiểm tra Tab, Escape, vị trí focus và chế độ giảm chuyển động. | 19/11/2026 | 19/11/2026 | [PR #8 · Bảng nguồn](https://github.com/ngtiendat1105/Rag/pull/8)<br>[PR #9 · Cập nhật giao diện](https://github.com/ngtiendat1105/Rag/pull/9)<br>[MDN – `prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)<br>[W3C WAI APG – mẫu hộp thoại và quản lý focus](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) |
+| 6 | Tổng hợp checklist responsive và đối chiếu build local với cấu hình Amplify. | 20/11/2026 | 20/11/2026 | [PR #6 · Build Amplify](https://github.com/ngtiendat1105/Rag/pull/6)<br>[PR #9 · Cập nhật giao diện](https://github.com/ngtiendat1105/Rag/pull/9)<br>[Playwright – emulation và viewport](https://playwright.dev/docs/emulation) |
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Kết quả đạt được tuần 10
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Chat Workspace có giao diện sáng/tối, lịch sử tìm kiếm được và bảng nguồn cho phép đọc đoạn trích, sao chép hoặc mở tài liệu. [PR #5 · Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5) · [PR #8 · Bảng nguồn](https://github.com/ngtiendat1105/Rag/pull/8)
+- Trang chủ, đăng nhập, OTP và hồ sơ được đồng bộ về bố cục. Kiểm thử Edge/Playwright ở 320–1440 px dùng API mô phỏng. [PR #9 · Cập nhật giao diện](https://github.com/ngtiendat1105/Rag/pull/9)
+- Bốn PR giao diện và build đã merge ngày 17/11. Build Next.js SSR tạo artifact trong `.next` trên máy local. [PR #6 · Build Amplify](https://github.com/ngtiendat1105/Rag/pull/6)

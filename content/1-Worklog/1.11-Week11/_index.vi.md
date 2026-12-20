@@ -1,59 +1,33 @@
 ---
-title: "Worklog Tuần 11"
-date: 2024-01-01
-weight: 2
+title: "Tuần 11 - Kiểm thử UI/UX"
+date: 2026-11-23
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Thời gian** 23/11–29/11/2026
 
-### Mục tiêu tuần 11:
+### Mục tiêu
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Chuẩn bị bộ ca kiểm thử UI/UX cho các luồng chính.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc cần triển khai trong tuần này
 
+**Tuần bổ sung** Nội dung chuẩn bị hoặc rà soát theo đề cương frontend.
 
-### Kết quả đạt được tuần 11:
+Các ngày được phân theo đề cương tuần. Mốc đã xác nhận có nguồn đối chiếu.
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | Lập ma trận mobile, tablet và desktop cho chat, lịch sử và bảng nguồn. | 23/11/2026 | 23/11/2026 | [Playwright – emulation và viewport](https://playwright.dev/docs/emulation)<br>[PR #5 · Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5)<br>[PR #9 · Cập nhật giao diện](https://github.com/ngtiendat1105/Rag/pull/9)<br>[W3C – WCAG 2.2, tương phản, reflow và bàn phím](https://www.w3.org/TR/WCAG22/) |
+| 3 | Lập ca đăng nhập, OTP sai, gửi lại và xác thực thành công. | 24/11/2026 | 24/11/2026 | [Playwright – mô phỏng phản hồi qua Network](https://playwright.dev/docs/network)<br>[Playwright – assertions và kết quả quan sát](https://playwright.dev/docs/test-assertions)<br>[PR #9 · Cập nhật giao diện](https://github.com/ngtiendat1105/Rag/pull/9) |
+| 4 | Lập ca gửi, dừng, thử lại và mở hoặc sao chép nguồn trong chat. | 25/11/2026 | 25/11/2026 | [PR #5 · Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5)<br>[PR #8 · Bảng nguồn](https://github.com/ngtiendat1105/Rag/pull/8)<br>[Playwright – assertions và kết quả quan sát](https://playwright.dev/docs/test-assertions) |
+| 5 | Rà thao tác bàn phím, hai giao diện sáng/tối và chế độ giảm chuyển động. | 26/11/2026 | 26/11/2026 | [W3C – WCAG 2.2, tương phản, reflow và bàn phím](https://www.w3.org/TR/WCAG22/)<br>[W3C WAI APG – mẫu hộp thoại và quản lý focus](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)<br>[MDN – `prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)<br>[PR #9 · Cập nhật giao diện](https://github.com/ngtiendat1105/Rag/pull/9) |
+| 6 | Chuẩn hóa cách ghi lỗi theo bước tái hiện, viewport và kết quả quan sát. | 27/11/2026 | 27/11/2026 | [Playwright – assertions và kết quả quan sát](https://playwright.dev/docs/test-assertions)<br>[GitHub Docs – pull request và lịch sử thay đổi](https://docs.github.com/en/pull-requests/reference/pull-requests)<br>[PR #13 · Sửa phản hồi](https://github.com/ngtiendat1105/Rag/pull/13) |
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Kết quả đạt được tuần 11
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Có checklist hồi quy cho đăng nhập, OTP, gửi và dừng câu hỏi, mở nguồn và gửi phản hồi.
+- Xác định các điểm cần quan sát trên desktop và mobile, gồm thứ tự Tab, focus sau khi đóng hộp thoại và chế độ giảm chuyển động.
+- Đối chiếu ca kiểm thử giao diện với PR #9 và ca Like/Dislike, thử lại sau lỗi với PR #13. [PR #9 · Cập nhật giao diện](https://github.com/ngtiendat1105/Rag/pull/9) · [PR #13 · Sửa phản hồi](https://github.com/ngtiendat1105/Rag/pull/13)

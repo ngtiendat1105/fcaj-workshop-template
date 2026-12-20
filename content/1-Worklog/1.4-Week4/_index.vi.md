@@ -1,59 +1,33 @@
 ---
-title: "Worklog Tuần 4"
-date: 2024-01-01
-weight: 1
+title: "Tuần 4 - Chuẩn bị bố cục trang chủ"
+date: 2026-09-28
+weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Thời gian** 28/09–04/10/2026
 
-### Mục tiêu tuần 4:
+### Mục tiêu
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Phác thảo bố cục trang chủ và nội dung demo trước mốc xây dựng frontend ban đầu.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc cần triển khai trong tuần này
 
+**Tuần bổ sung** Nội dung chuẩn bị hoặc rà soát theo đề cương frontend.
 
-### Kết quả đạt được tuần 4:
+Các ngày được phân theo đề cương tuần. Mốc đã xác nhận có nguồn đối chiếu.
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | Sắp xếp nội dung trang chủ và đường dẫn đăng nhập, hướng dẫn cấp tài khoản. | 28/09/2026 | 28/09/2026 | [Legal AI – commit ứng dụng ban đầu](https://github.com/ngtiendat1105/Rag/commit/9a3ba6f)<br>[Next.js 14 – điều hướng với Link](https://nextjs.org/docs/14/app/api-reference/components/link) |
+| 3 | Phác thảo cách tổ chức `page.tsx`, layout và component demo. | 29/09/2026 | 29/09/2026 | [Legal AI – cấu trúc thư mục `src/app`](https://github.com/ngtiendat1105/Rag/tree/4740205/src/app)<br>[Next.js – Layouts and Pages](https://nextjs.org/docs/app/getting-started/layouts-and-pages)<br>[Next.js – Server và Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components) |
+| 4 | Chuẩn bị tình huống demo gồm câu hỏi, câu trả lời và nguồn trích dẫn. | 30/09/2026 | 30/09/2026 | [Legal AI – commit làm mới trang chủ ngày 22/10](https://github.com/ngtiendat1105/Rag/commit/272a27f)<br>[PR #9 · Cập nhật giao diện](https://github.com/ngtiendat1105/Rag/pull/9) |
+| 5 | Rà bố cục mobile, độ dài nội dung tiếng Việt và kích thước ảnh. | 01/10/2026 | 01/10/2026 | [Tailwind CSS v3 – thiết kế responsive](https://v3.tailwindcss.com/docs/responsive-design)<br>[Next.js 14 – tối ưu hình ảnh](https://nextjs.org/docs/14/app/building-your-application/optimizing/images) |
+| 6 | Lập checklist điều hướng, logo và cách trình bày demo trên màn hình nhỏ. | 02/10/2026 | 02/10/2026 | [PR #9 · Cập nhật giao diện](https://github.com/ngtiendat1105/Rag/pull/9)<br>[W3C – WCAG 2.2, tương phản, reflow và bàn phím](https://www.w3.org/TR/WCAG22/) |
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Kết quả đạt được tuần 4
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Có bố cục trang chủ với phần giới thiệu Legal AI, nút vào ứng dụng và đường dẫn hướng dẫn cấp tài khoản.
+- Xây dựng khung demo gồm câu hỏi, câu trả lời và nguồn tham chiếu để minh họa quy trình tra cứu.
+- Xác định các điểm cần rà trên mobile, gồm độ dài văn bản, kích thước ảnh và vị trí nút điều hướng.

@@ -1,57 +1,33 @@
 ---
-title: "Week 6 Worklog"
-date: 2024-01-01
-weight: 1
+title: "Week 6 - Refining the homepage, Chat Workspace and account screens"
+date: 2026-10-19
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Dates (DD/MM/YYYY)** 19/10–25/10/2026
 
-### Week 6 Objectives:
+### Objective
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+Refine the homepage and Chat Workspace, and review profile, recovery and frontend-to-RAG integration.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks for the week
 
+**Word journal** Week 4 covers these dates.
 
-### Week 6 Achievements:
+Dates follow the weekly outline. Verified milestones include source links.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Day | Task | Start date | Completion date | References |
+| --- | --- | --- | --- | --- |
+| Mon | Review the homepage layout and navigation into the Chat Workspace. | 19/10/2026 | 19/10/2026 | [Homepage update](https://github.com/ngtiendat1105/Rag/commit/272a27f)<br>[RAG chat integration](https://github.com/ngtiendat1105/Rag/commit/98e1759) |
+| Tue | Review the layout of conversation history, answers and the composer. | 20/10/2026 | 20/10/2026 | [RAG chat integration](https://github.com/ngtiendat1105/Rag/commit/98e1759) |
+| Wed | Map profile viewing and editing, and the password recovery steps from sign-in. | 21/10/2026 | 21/10/2026 | [Profile UI](https://github.com/ngtiendat1105/Rag/commit/73ce67e)<br>[Password recovery](https://github.com/ngtiendat1105/Rag/commit/4770047) |
+| Thu | Review the team’s 22 October integration from opening chat through submitting a request and displaying the RAG response. | 22/10/2026 | 22/10/2026 | [RAG chat integration](https://github.com/ngtiendat1105/Rag/commit/98e1759)<br>[Homepage update](https://github.com/ngtiendat1105/Rag/commit/272a27f) |
+| Fri | Plan checks for returned data, errors and navigation between chat, profile and sign-in. | 23/10/2026 | 23/10/2026 | [RAG chat integration](https://github.com/ngtiendat1105/Rag/commit/98e1759)<br>[Profile UI](https://github.com/ngtiendat1105/Rag/commit/73ce67e)<br>[Password recovery](https://github.com/ngtiendat1105/Rag/commit/4770047) |
 
-* Successfully created and configured an AWS Free Tier account.
+### Outcomes and evidence
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Identified improvements for the homepage and Chat Workspace, including the app entry, transcript and composer. [Homepage update](https://github.com/ngtiendat1105/Rag/commit/272a27f) · [RAG chat integration](https://github.com/ngtiendat1105/Rag/commit/98e1759)
+- Mapped profile and password recovery flows so navigation stays consistent with sign-in. [Profile UI](https://github.com/ngtiendat1105/Rag/commit/73ce67e) · [Password recovery](https://github.com/ngtiendat1105/Rag/commit/4770047)
+- Traced frontend requests and responses against the team’s 22 October RAG integration. [RAG chat integration](https://github.com/ngtiendat1105/Rag/commit/98e1759)

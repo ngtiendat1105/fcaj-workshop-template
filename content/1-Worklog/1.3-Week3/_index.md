@@ -1,57 +1,34 @@
 ---
-title: "Week 3 Worklog"
-date: 2024-01-01
-weight: 1
+title: "Week 3 - Legal AI requirements discovery"
+date: 2026-09-16
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Dates (DD/MM/YYYY)** 16/09–22/09/2026
 
-### Week 3 Objectives:
+### Objective
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+Identify Legal AI’s users, core features and frontend stack.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks for the week
 
+**Word journal** Week 2 covers these dates.
 
-### Week 3 Achievements:
+Dates follow the weekly outline. Verified milestones include source links.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Day | Task | Start date | Completion date | References |
+| --- | --- | --- | --- | --- |
+| During the week | **Confirmed milestone**<br>I attended a Legal AI team meeting during 16–22 September. The exact day was not recorded. | — | — | Personal confirmation |
+| Wed | Identify legal lookup needs and core features, including sign-in, chat, history and source inspection. | 16/09/2026 | 16/09/2026 | [Legal AI – initial application commit](https://github.com/ngtiendat1105/Rag/commit/9a3ba6f)<br>[Next.js – Layouts and Pages](https://nextjs.org/docs/app/getting-started/layouts-and-pages) |
+| Thu | Outline the flow from the homepage to asking a question and viewing a source. | 17/09/2026 | 17/09/2026 | [PR #5 · Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5)<br>[PR #8 · Source panel](https://github.com/ngtiendat1105/Rag/pull/8) |
+| Fri | Study how the Next.js App Router and React organize pages and components. | 18/09/2026 | 18/09/2026 | [Next.js 14 · App Router](https://nextjs.org/docs/14/app)<br>[React · Quick Start](https://react.dev/learn) |
+| Mon | Review TypeScript for data typing and Tailwind CSS for responsive layouts. | 21/09/2026 | 21/09/2026 | [TypeScript · Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)<br>[Tailwind CSS v3 · Responsive Design](https://v3.tailwindcss.com/docs/responsive-design) |
+| Tue | Summarize UI requirements and the data fields to align with API and RAG. | 22/09/2026 | 22/09/2026 | [Legal AI – `/api/rag/chat` Route Handler](https://github.com/ngtiendat1105/Rag/blob/8838a8e/src/app/api/rag/chat/route.ts)<br>[PR #8 · Source panel](https://github.com/ngtiendat1105/Rag/pull/8) |
 
-* Successfully created and configured an AWS Free Tier account.
+### Outcomes and evidence
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Attended a team meeting during 16–22 September and identified my frontend responsibilities.
+- Identified legal lookup users and the main UI features, from sign-in through chat and source inspection.
+- Understood how Next.js, React, TypeScript and Tailwind CSS fit into the frontend.

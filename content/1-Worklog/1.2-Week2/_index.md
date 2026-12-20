@@ -1,57 +1,33 @@
 ---
-title: "Week 2 Worklog"
-date: 2024-01-01
-weight: 1
+title: "Week 2 - UI/UX research"
+date: 2026-09-02
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Dates (DD/MM/YYYY)** 02/09–08/09/2026
 
-### Week 2 Objectives:
+### Objective
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+Study the Legal AI user journey and its UI/UX requirements.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks for the week
 
+**Supplementary week** Frontend preparation or follow-up from the worklog outline.
 
-### Week 2 Achievements:
+Dates follow the weekly outline. Verified milestones include source links.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Day | Task | Start date | Completion date | References |
+| --- | --- | --- | --- | --- |
+| Wed | Map the journey from the homepage and sign-in to asking a question and viewing a source. | 02/09/2026 | 02/09/2026 | [Legal AI – README, structure and setup](https://github.com/ngtiendat1105/Rag#legal-ai)<br>[Nielsen Norman Group – 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) |
+| Thu | Define sending, loading, success and error feedback for chat and OTP. | 03/09/2026 | 03/09/2026 | [Nielsen Norman Group – 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)<br>[W3C WAI – form error and success notifications](https://www.w3.org/WAI/tutorials/forms/notifications/) |
+| Fri | Outline conversation history and source panels on desktop and mobile. | 04/09/2026 | 04/09/2026 | [Tailwind CSS v3 – responsive design](https://v3.tailwindcss.com/docs/responsive-design)<br>[W3C – WCAG 2.2, contrast, reflow and keyboard](https://www.w3.org/TR/WCAG22/) |
+| Mon | Review input labels, contrast and keyboard operation. | 07/09/2026 | 07/09/2026 | [W3C WAI – labeling form controls](https://www.w3.org/WAI/tutorials/forms/labels/)<br>[W3C – WCAG 2.2, contrast, reflow and keyboard](https://www.w3.org/TR/WCAG22/) |
+| Tue | List UX checks for sign-in, empty chat, sources and retry. | 08/09/2026 | 08/09/2026 | [Nielsen Norman Group – 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)<br>[W3C – WCAG 2.2, contrast, reflow and keyboard](https://www.w3.org/TR/WCAG22/) |
 
-* Successfully created and configured an AWS Free Tier account.
+### Outcomes and evidence
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Mapped the journey from the homepage and sign-in to asking a question and inspecting its sources.
+- Identified where the UI needs clear loading, success, error and retry feedback.
+- Prepared UX criteria for desktop and mobile layouts, contrast, input labels and keyboard operation.

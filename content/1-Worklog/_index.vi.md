@@ -1,40 +1,26 @@
 ---
 title: "Nhật ký công việc"
-date: 2024-01-01
+date: 2026-08-26
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+Kỳ thực tập diễn ra từ **26/08 đến 05/12/2026**. Trong [Legal AI](https://github.com/ngtiendat1105/Rag), em phụ trách frontend cho ứng dụng hỏi đáp pháp lý sử dụng Next.js và React. Nội dung theo sát luồng người dùng từ trang chủ, đăng nhập và OTP đến Chat Workspace, nguồn trích dẫn, phản hồi và các màn quản trị. Các tuần cuối tập trung vào AWS Amplify, tối ưu giao diện, kiểm thử và tài liệu bàn giao.
 
-**Trong trang này** bạn sẽ cần giới thiệu worklog của bạn **như thế nào**? Bạn hoàn thành chương trình trong vòng **bao nhiêu tuần**? Bạn **đã làm gì** trong các tuần đó?
+Nhật ký gồm 12 tuần. Các mốc đã xác nhận có nguồn đối chiếu.
 
-
-Thông thường và cũng là tiêu chuẩn, một worklog được thực hiện trong khoảng 3 tháng (trong suốt thời gian thực tập) với nội dung các tuần như sau:
-
-**Tuần 1:** [Làm quen với AWS và các dịch vụ cơ bản trong AWS](1.1-week1/)
-
-**Tuần 2:** [Làm công việc A...](1.2-week2/)
-
-**Tuần 3:** [Làm công việc B...](1.3-week3/)
-
-**Tuần 4:** [Làm công việc C...](1.4-week4/)
-
-**Tuần 5:** [Làm công việc D...](1.5-week5/)
-
-**Tuần 6:** [Làm công việc E...](1.6-week6/)
-
-**Tuần 7:** [Làm công việc G...](1.7-week7/)
-
-**Tuần 8:** [Làm công việc H...](1.8-week8/)
-
-**Tuần 9:** [Làm công việc I...](1.9-week9/)
-
-**Tuần 10:** [Làm công việc L...](1.10-week10/)
-
-**Tuần 11:** [Làm công việc M...](1.11-week11/)
-
-**Tuần 12:** [Làm công việc N...](1.12-week12/)
+| Tuần | Thời gian | Nội dung |
+| --- | --- | --- |
+| 1 | 26/08–01/09/2026 | [Làm quen FCAJ và tìm hiểu AWS](1.1-week1/) |
+| 2 | 02/09–08/09/2026 | [Nghiên cứu UI/UX](1.2-week2/) |
+| 3 | 16/09–22/09/2026 | [Khảo sát yêu cầu Legal AI](1.3-week3/) |
+| 4 | 28/09–04/10/2026 | [Chuẩn bị bố cục trang chủ](1.4-week4/) |
+| 5 | 05/10–11/10/2026 | [Xây dựng cấu trúc và giao diện frontend](1.5-week5/) |
+| 6 | 19/10–25/10/2026 | [Cải tiến trang chủ, Chat Workspace và tài khoản](1.6-week6/) |
+| 7 | 26/10–01/11/2026 | [Kết nối frontend với API](1.7-week7/) |
+| 8 | 02/11–08/11/2026 | [Cấu hình AWS Amplify và luồng OTP](1.8-week8/) |
+| 9 | 09/11–15/11/2026 | [Hoàn thiện sáng/tối và trạng thái chat](1.9-week9/) |
+| 10 | 16/11–22/11/2026 | [Design System và tối ưu giao diện](1.10-week10/) |
+| 11 | 23/11–29/11/2026 | [Kiểm thử UI/UX](1.11-week11/) |
+| 12 | 30/11–05/12/2026 | [Kiểm thử và chuẩn bị bàn giao Legal AI](1.12-week12/) |

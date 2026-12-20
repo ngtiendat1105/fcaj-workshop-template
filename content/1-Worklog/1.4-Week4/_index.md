@@ -1,57 +1,33 @@
 ---
-title: "Week 4 Worklog"
-date: 2024-01-01
-weight: 1
+title: "Week 4 - Preparing the homepage layout"
+date: 2026-09-28
+weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Dates (DD/MM/YYYY)** 28/09–04/10/2026
 
-### Week 4 Objectives:
+### Objective
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+Outline the homepage and demo content ahead of the initial frontend milestone.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks for the week
 
+**Supplementary week** Frontend preparation or follow-up from the worklog outline.
 
-### Week 4 Achievements:
+Dates follow the weekly outline. Verified milestones include source links.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Day | Task | Start date | Completion date | References |
+| --- | --- | --- | --- | --- |
+| Mon | Organize homepage content and links to sign-in and account instructions. | 28/09/2026 | 28/09/2026 | [Legal AI – initial application commit](https://github.com/ngtiendat1105/Rag/commit/9a3ba6f)<br>[Next.js 14 – navigation with Link](https://nextjs.org/docs/14/app/api-reference/components/link) |
+| Tue | Outline `page.tsx`, the layout and the demo component. | 29/09/2026 | 29/09/2026 | [Legal AI – `src/app` directory structure](https://github.com/ngtiendat1105/Rag/tree/4740205/src/app)<br>[Next.js – Layouts and Pages](https://nextjs.org/docs/app/getting-started/layouts-and-pages)<br>[Next.js – Server and Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components) |
+| Wed | Prepare sample scenarios with a question, answer and citation. | 30/09/2026 | 30/09/2026 | [Legal AI – homepage redesign commit on 22 October](https://github.com/ngtiendat1105/Rag/commit/272a27f)<br>[PR #9 · UI updates](https://github.com/ngtiendat1105/Rag/pull/9) |
+| Thu | Review the mobile layout, Vietnamese text length and image size. | 01/10/2026 | 01/10/2026 | [Tailwind CSS v3 – responsive design](https://v3.tailwindcss.com/docs/responsive-design)<br>[Next.js 14 – image optimization](https://nextjs.org/docs/14/app/building-your-application/optimizing/images) |
+| Fri | Prepare checks for navigation, branding and the demo on narrow screens. | 02/10/2026 | 02/10/2026 | [PR #9 · UI updates](https://github.com/ngtiendat1105/Rag/pull/9)<br>[W3C – WCAG 2.2, contrast, reflow and keyboard](https://www.w3.org/TR/WCAG22/) |
 
-* Successfully created and configured an AWS Free Tier account.
+### Outcomes and evidence
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Outlined a homepage with a product introduction, an entry to the app and account-access instructions.
+- Prepared a demo structure showing a sample question, an answer and its source.
+- Identified mobile checks for text length, image size and navigation placement.

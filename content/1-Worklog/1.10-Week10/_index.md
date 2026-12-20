@@ -1,57 +1,33 @@
 ---
-title: "Week 10 Worklog"
-date: 2024-01-01
-weight: 2
+title: "Week 10 - Design system and UI refinement"
+date: 2026-11-16
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Dates (DD/MM/YYYY)** 16/11–22/11/2026
 
-### Week 10 Objectives:
+### Objective
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+Refine the design system and Chat Workspace, test responsive behavior and fix the Next.js build on Amplify.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks for the week
 
+**Word journal** Week 7 covers these dates.
 
-### Week 10 Achievements:
+Dates follow the weekly outline. Verified milestones include source links.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Day | Task | Start date | Completion date | References |
+| --- | --- | --- | --- | --- |
+| Mon | Audit layout, colors and existing chat flows to preserve during the redesign. | 16/11/2026 | 16/11/2026 | [PR #5 · Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5)<br>[PR #9 · UI updates](https://github.com/ngtiendat1105/Rag/pull/9) |
+| Tue | Redesign the Chat Workspace, source panel, homepage and account screens.<br>Fix the Amplify SSR build to output `.next`. | 17/11/2026 | 17/11/2026 | [PR #5 · Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5)<br>[PR #8 · Source panel](https://github.com/ngtiendat1105/Rag/pull/8)<br>[PR #9 · UI updates](https://github.com/ngtiendat1105/Rag/pull/9)<br>[PR #6 · Amplify build](https://github.com/ngtiendat1105/Rag/pull/6) |
+| Wed | Review document titles, excerpts and source actions on desktop and mobile. | 18/11/2026 | 18/11/2026 | [PR #5 · Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5)<br>[PR #8 · Source panel](https://github.com/ngtiendat1105/Rag/pull/8) |
+| Thu | Check Tab, Escape, focus and reduced-motion behavior. | 19/11/2026 | 19/11/2026 | [PR #8 · Source panel](https://github.com/ngtiendat1105/Rag/pull/8)<br>[PR #9 · UI updates](https://github.com/ngtiendat1105/Rag/pull/9)<br>[MDN – `prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)<br>[W3C WAI APG – modal dialog and focus management](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) |
+| Fri | Summarize responsive checks and compare local builds with Amplify settings. | 20/11/2026 | 20/11/2026 | [PR #6 · Amplify build](https://github.com/ngtiendat1105/Rag/pull/6)<br>[PR #9 · UI updates](https://github.com/ngtiendat1105/Rag/pull/9)<br>[Playwright – emulation and viewport settings](https://playwright.dev/docs/emulation) |
 
-* Successfully created and configured an AWS Free Tier account.
+### Outcomes and evidence
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- The Chat Workspace gained light and dark themes, searchable history and a panel for reading, copying or opening sources. [PR #5 · Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5) · [PR #8 · Source panel](https://github.com/ngtiendat1105/Rag/pull/8)
+- Homepage and account screens were aligned. Edge/Playwright checks at 320–1,440 px used mocked APIs. [PR #9 · UI updates](https://github.com/ngtiendat1105/Rag/pull/9)
+- Four frontend and build PRs merged on 17 November. A local Next.js SSR build generated artifacts in `.next`. [PR #6 · Amplify build](https://github.com/ngtiendat1105/Rag/pull/6)

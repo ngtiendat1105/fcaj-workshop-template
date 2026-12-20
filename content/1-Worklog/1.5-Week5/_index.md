@@ -1,57 +1,33 @@
 ---
-title: "Week 5 Worklog"
-date: 2024-01-01
-weight: 1
+title: "Week 5 - Building the frontend structure and screens"
+date: 2026-10-05
+weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Dates (DD/MM/YYYY)** 05/10–11/10/2026
 
-### Week 5 Objectives:
+### Objective
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+Develop the initial frontend structure for the homepage, sign-in and verification, chat and admin screens.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks for the week
 
+**Word journal** Week 3 covers these dates.
 
-### Week 5 Achievements:
+Dates follow the weekly outline. Verified milestones include source links.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Day | Task | Start date | Completion date | References |
+| --- | --- | --- | --- | --- |
+| Mon | Map routes for the homepage, sign-in, Chat Workspace and administration. | 05/10/2026 | 05/10/2026 | [Initial frontend](https://github.com/ngtiendat1105/Rag/commit/9a3ba6f)<br>[Next.js 14 · App Router](https://nextjs.org/docs/14/app) |
+| Tue | Review the homepage, sign-in form and email OTP step in the team’s initial frontend. | 06/10/2026 | 06/10/2026 | [Initial frontend](https://github.com/ngtiendat1105/Rag/commit/9a3ba6f)<br>[Sign-in and OTP](https://github.com/ngtiendat1105/Rag/commit/848c96a) |
+| Wed | Plan the composer, messages and history for the chat interface. | 07/10/2026 | 07/10/2026 | [Initial frontend](https://github.com/ngtiendat1105/Rag/commit/9a3ba6f)<br>[Chat and admin](https://github.com/ngtiendat1105/Rag/commit/cfdb6c6) |
+| Thu | Review the admin layout, including the overview, user table and admin navigation. | 08/10/2026 | 08/10/2026 | [Initial frontend](https://github.com/ngtiendat1105/Rag/commit/9a3ba6f)<br>[Chat and admin](https://github.com/ngtiendat1105/Rag/commit/cfdb6c6) |
+| Fri | Review navigation and error states across the homepage, login, chat and admin screens. | 09/10/2026 | 09/10/2026 | [Initial frontend](https://github.com/ngtiendat1105/Rag/commit/9a3ba6f)<br>[Chat and admin](https://github.com/ngtiendat1105/Rag/commit/cfdb6c6) |
 
-* Successfully created and configured an AWS Free Tier account.
+### Outcomes and evidence
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Mapped the initial homepage, sign-in and verification, chat and admin screens.
+- Identified component boundaries for the sign-in form, composer, messages, history and admin navigation.
+- Reviewed the team’s 6 October commits for the initial application, OTP, chat and admin updates. [Initial frontend](https://github.com/ngtiendat1105/Rag/commit/9a3ba6f) · [Sign-in and OTP](https://github.com/ngtiendat1105/Rag/commit/848c96a) · [Chat and admin](https://github.com/ngtiendat1105/Rag/commit/cfdb6c6)

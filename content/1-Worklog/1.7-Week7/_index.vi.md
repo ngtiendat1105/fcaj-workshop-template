@@ -1,59 +1,33 @@
 ---
-title: "Worklog Tuần 7"
-date: 2024-01-01
-weight: 1
+title: "Tuần 7 - Kết nối frontend với API"
+date: 2026-10-26
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Thời gian** 26/10–01/11/2026
 
-### Mục tiêu tuần 7:
+### Mục tiêu
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Đối chiếu dữ liệu và trạng thái khi frontend gọi API.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc cần triển khai trong tuần này
 
+**Tuần bổ sung** Nội dung chuẩn bị hoặc rà soát theo đề cương frontend.
 
-### Kết quả đạt được tuần 7:
+Các ngày được phân theo đề cương tuần. Mốc đã xác nhận có nguồn đối chiếu.
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | Lập danh sách endpoint chat, hồ sơ, phản hồi và xem trước tài liệu. | 26/10/2026 | 26/10/2026 | [Legal AI – Route Handler `/api/rag/chat`](https://github.com/ngtiendat1105/Rag/blob/8838a8e/src/app/api/rag/chat/route.ts)<br>[Legal AI – service phía frontend `ragChatService.ts`](https://github.com/ngtiendat1105/Rag/blob/8838a8e/src/services/ragChatService.ts)<br>[Next.js 14 – Route Handlers](https://nextjs.org/docs/14/app/building-your-application/routing/route-handlers) |
+| 3 | Đối chiếu kiểu dữ liệu câu trả lời, trích dẫn và URL xem trước. | 27/10/2026 | 27/10/2026 | [Legal AI – service phía frontend `ragChatService.ts`](https://github.com/ngtiendat1105/Rag/blob/8838a8e/src/services/ragChatService.ts)<br>[TypeScript Handbook – Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)<br>[PR #8 · Bảng nguồn](https://github.com/ngtiendat1105/Rag/pull/8) |
+| 4 | Rà lỗi HTTP và cách giao diện xử lý phiên hết hạn hoặc RAG tạm thời không phản hồi. | 28/10/2026 | 28/10/2026 | [Legal AI – Route Handler `/api/rag/chat`](https://github.com/ngtiendat1105/Rag/blob/8838a8e/src/app/api/rag/chat/route.ts)<br>[MDN – Fetch, trạng thái HTTP và hủy yêu cầu](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) |
+| 5 | Lập ca kiểm tra dừng yêu cầu, gửi tệp đính kèm và chuyển hội thoại. | 29/10/2026 | 29/10/2026 | [Legal AI – Route Handler `/api/rag/chat`](https://github.com/ngtiendat1105/Rag/blob/8838a8e/src/app/api/rag/chat/route.ts)<br>[MDN – Fetch, trạng thái HTTP và hủy yêu cầu](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)<br>[PR #5 · Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5) |
+| 6 | Chuẩn bị dữ liệu mô phỏng cho câu trả lời có nguồn, nguồn thiếu và lỗi mạng. | 30/10/2026 | 30/10/2026 | [Playwright – mô phỏng phản hồi qua Network](https://playwright.dev/docs/network)<br>[Legal AI – thay đổi truy hồi và triển khai ngày 27/10](https://github.com/ngtiendat1105/Rag/commit/d82041b) |
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Kết quả đạt được tuần 7
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Mô tả được đường đi của yêu cầu từ frontend qua Route Handler đến dịch vụ RAG và cách dữ liệu quay lại màn hình chat.
+- Xác định các trường bắt buộc và tùy chọn của câu trả lời, nguồn trích dẫn và đường dẫn xem trước.
+- Có checklist cho phiên hết hạn, dữ liệu thiếu, hủy yêu cầu, đính kèm và thử lại sau lỗi. [Legal AI – thay đổi truy hồi và triển khai ngày 27/10](https://github.com/ngtiendat1105/Rag/commit/d82041b)

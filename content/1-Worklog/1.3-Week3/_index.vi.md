@@ -1,59 +1,34 @@
 ---
-title: "Worklog Tuần 3"
-date: 2024-01-01
-weight: 1
+title: "Tuần 3 - Khảo sát yêu cầu Legal AI"
+date: 2026-09-16
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Thời gian** 16/09–22/09/2026
 
-### Mục tiêu tuần 3:
+### Mục tiêu
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Xác định đối tượng sử dụng, chức năng chính và bộ công nghệ phục vụ giao diện Legal AI.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc cần triển khai trong tuần này
 
+**Nhật ký Word** Tuần 2 cùng khoảng ngày.
 
-### Kết quả đạt được tuần 3:
+Các ngày được phân theo đề cương tuần. Mốc đã xác nhận có nguồn đối chiếu.
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| Trong tuần | **Mốc đã xác nhận**<br>Em tham gia họp nhóm Legal AI trong khoảng 16–22/09. Ngày cụ thể của buổi họp chưa được ghi lại. | — | — | Xác nhận cá nhân |
+| 4 | Xác định nhu cầu của người dùng tra cứu pháp lý và các chức năng chính gồm đăng nhập, hỏi đáp, lịch sử và xem nguồn. | 16/09/2026 | 16/09/2026 | [Legal AI – commit ứng dụng ban đầu](https://github.com/ngtiendat1105/Rag/commit/9a3ba6f)<br>[Next.js – Layouts and Pages](https://nextjs.org/docs/app/getting-started/layouts-and-pages) |
+| 5 | Phác thảo luồng từ trang chủ đến đặt câu hỏi và mở tài liệu nguồn. | 17/09/2026 | 17/09/2026 | [PR #5 · Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5)<br>[PR #8 · Bảng nguồn](https://github.com/ngtiendat1105/Rag/pull/8) |
+| 6 | Nghiên cứu cách dùng Next.js App Router và React để tổ chức trang và component. | 18/09/2026 | 18/09/2026 | [Next.js 14 · App Router](https://nextjs.org/docs/14/app)<br>[React · Quick Start](https://react.dev/learn) |
+| 2 | Tìm hiểu TypeScript để định kiểu dữ liệu và Tailwind CSS để xây dựng bố cục responsive. | 21/09/2026 | 21/09/2026 | [TypeScript · Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)<br>[Tailwind CSS v3 · Responsive Design](https://v3.tailwindcss.com/docs/responsive-design) |
+| 3 | Tổng hợp yêu cầu giao diện và các trường dữ liệu cần trao đổi với phần API và RAG. | 22/09/2026 | 22/09/2026 | [Legal AI – Route Handler `/api/rag/chat`](https://github.com/ngtiendat1105/Rag/blob/8838a8e/src/app/api/rag/chat/route.ts)<br>[PR #8 · Bảng nguồn](https://github.com/ngtiendat1105/Rag/pull/8) |
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Kết quả đạt được tuần 3
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Tham gia họp nhóm trong khoảng 16–22/09 và xác định phạm vi cá nhân ở phần frontend.
+- Xác định người dùng tra cứu pháp lý và các chức năng chính của giao diện, từ đăng nhập đến hỏi đáp và kiểm tra nguồn.
+- Nắm vai trò của Next.js, React, TypeScript và Tailwind CSS trong cấu trúc và cách triển khai giao diện.

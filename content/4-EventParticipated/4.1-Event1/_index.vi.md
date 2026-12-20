@@ -1,125 +1,49 @@
 ---
 title: "Event 1"
-date: 2024-01-01
+date: 2026-10-08
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+## AWS for Software & Financial Services Companies Day
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+| Thông tin | Chi tiết |
+| --- | --- |
+| Thời gian | Thứ Năm, 08/10/2026, 09:00–18:00 (giờ Việt Nam). |
+| Địa điểm | Sheraton Saigon Grand Opera Hotel, 88 Đồng Khởi, phường Sài Gòn, TP. Hồ Chí Minh. |
+| Vai trò | Người tham dự, thực tập sinh First Cloud AI Journey. |
 
-### Mục Đích Của Sự Kiện
+### Nội dung chính
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+- **Phát triển phần mềm theo đặc tả.** Chương trình giới thiệu cách mô tả yêu cầu và tiêu chí nghiệm thu trước khi dùng Kiro để hỗ trợ viết và kiểm tra mã. Ví dụ với màn hình chat, đặc tả có thể ghi trước giao diện cần báo gì khi API hết thời gian chờ.
+- **Dữ liệu cho AI agent.** Phần chia sẻ đề cập đến chất lượng và độ cập nhật của dữ liệu mà agent truy xuất. Thông tin về nguồn và phiên bản giúp người dùng kiểm tra câu trả lời khi có nhiều tài liệu liên quan.
+- **Đưa AI agent vào vận hành.** Chương trình có các chủ đề về theo dõi lỗi, giới hạn quyền truy cập và đánh giá kết quả khi triển khai. Hai hướng thực hành trong lịch là phát triển theo đặc tả với Kiro và xây dựng agent với Amazon Bedrock AgentCore.
 
-### Danh Sách Diễn Giả
+### Bài học cá nhân
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+Liên hệ với phần frontend của LegalAI, em muốn mô tả trước cách giao diện xử lý ba tình huống khi gửi câu hỏi. Khi hệ thống đang xử lý, màn hình cần báo đang chờ. Khi phản hồi có căn cứ, em muốn người dùng mở được đoạn trích dẫn để đối chiếu. Khi hệ thống thiếu căn cứ hoặc API báo lỗi, giao diện cần cho biết tình trạng và hướng xử lý phù hợp. Các tình huống này có thể dùng làm tiêu chí kiểm thử trước khi demo.
 
-### Nội Dung Nổi Bật
+### Hình ảnh check-in và tư liệu
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+<figure style="margin: 1rem 0;">
+  <a href="/images/4-EventParticipated/event-1/check-in-tap-the.png"><img src="/images/4-EventParticipated/event-1/check-in-tap-the.png" width="3025" height="1386" loading="lazy" alt="Người tham dự chụp ảnh tập thể trong hội trường Sheraton Saigon Grand Opera Hotel" style="display: block; width: 100%; height: auto; margin: 0;"></a>
+  <figcaption>Ảnh check-in tập thể tại sự kiện ngày 08/10/2026.</figcaption>
+</figure>
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; max-width: 44rem; margin: 1rem auto;">
+  <figure style="margin: 0;">
+    <a href="/images/4-EventParticipated/event-1/hoi-truong.png"><img src="/images/4-EventParticipated/event-1/hoi-truong.png" loading="lazy" alt="Màn hình trong hội trường hiển thị tên sự kiện AWS và ngày 08/10/2026" style="display: block; width: 100%; height: auto; margin: 0;"></a>
+    <figcaption>Màn hình giới thiệu sự kiện tại hội trường.</figcaption>
+  </figure>
+  <figure style="margin: 0;">
+    <a href="/images/4-EventParticipated/event-1/ban-tham-du.png"><img src="/images/4-EventParticipated/event-1/ban-tham-du.png" loading="lazy" alt="Bàn ngồi tại sự kiện với giấy ghi chú và bút" style="display: block; width: 100%; height: auto; margin: 0;"></a>
+    <figcaption>Bàn ngồi tại sự kiện.</figcaption>
+  </figure>
+</div>
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+### Tài liệu tham khảo
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
-
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
-
-#### Domain-Driven Design (DDD)
-
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
-
-#### Event-Driven Architecture
-
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
-
-#### Compute Evolution
-
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
-
-#### Amazon Q Developer
-
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
-
-### Những Gì Học Được
-
-#### Tư Duy Thiết Kế
-
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
-
-#### Kiến Trúc Kỹ Thuật
-
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
-
-#### Chiến Lược Hiện Đại Hóa
-
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
-
-### Ứng Dụng Vào Công Việc
-
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
-
-### Trải nghiệm trong event
-
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
-
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
-
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
-
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
-
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
-
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
-
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+- [Trang sự kiện AWS](https://aws-experience.com/apj/smb/event/a838fd41-1aeb-4ee8-a3d9-636583344707)
+- [Thông báo chương trình trong cộng đồng AWS Study Group](https://vn.linkedin.com/in/minh-hi%E1%BA%BFu-471659299)
+- [Địa chỉ Sheraton Saigon Grand Opera Hotel](https://www.marriott.com/en-us/hotels/sgnsi-sheraton-saigon-grand-opera-hotel/overview/)

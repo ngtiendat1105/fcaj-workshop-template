@@ -1,57 +1,33 @@
 ---
-title: "Week 9 Worklog"
-date: 2024-01-01
-weight: 1
+title: "Week 9 - Refining chat themes and response states"
+date: 2026-11-09
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Dates (DD/MM/YYYY)** 09/11–15/11/2026
 
-### Week 9 Objectives:
+### Objective
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+Review light and dark themes, response loading, confidence display and Chat Workspace consistency.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks for the week
 
+**Word journal** Week 6 covers these dates.
 
-### Week 9 Achievements:
+Dates follow the weekly outline. Verified milestones include source links.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Day | Task | Start date | Completion date | References |
+| --- | --- | --- | --- | --- |
+| Mon | Review surfaces, text, borders and controls in light and dark modes. | 09/11/2026 | 09/11/2026 | [Dark-mode contrast](https://github.com/ngtiendat1105/Rag/commit/cb28c22)<br>[W3C · WCAG 2.2](https://www.w3.org/TR/WCAG22/) |
+| Tue | Review the team’s 10 November changes to theme switching, dark-mode styling and response loading. | 10/11/2026 | 10/11/2026 | [Theme toggle](https://github.com/ngtiendat1105/Rag/commit/eca4b5f)<br>[Dark-mode styling](https://github.com/ngtiendat1105/Rag/commit/907fba2)<br>[Loading and confidence states](https://github.com/ngtiendat1105/Rag/commit/aa12edd) |
+| Wed | Review how the UI distinguishes sending, waiting and displaying the answer. | 11/11/2026 | 11/11/2026 | [Loading and confidence states](https://github.com/ngtiendat1105/Rag/commit/aa12edd) |
+| Thu | Review confidence information and readability in both themes. | 12/11/2026 | 12/11/2026 | [Loading and confidence states](https://github.com/ngtiendat1105/Rag/commit/aa12edd)<br>[W3C · WCAG 2.2](https://www.w3.org/TR/WCAG22/) |
+| Fri | Review consistency across history, composer, messages and controls on desktop and mobile. | 13/11/2026 | 13/11/2026 | [Dark-mode styling](https://github.com/ngtiendat1105/Rag/commit/907fba2)<br>[W3C · WCAG 2.2](https://www.w3.org/TR/WCAG22/) |
 
-* Successfully created and configured an AWS Free Tier account.
+### Outcomes and evidence
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Identified history, composer, response and controls as the elements that need to stay consistent across themes. [Theme toggle](https://github.com/ngtiendat1105/Rag/commit/eca4b5f) · [Dark-mode styling](https://github.com/ngtiendat1105/Rag/commit/907fba2)
+- Reviewed how loading and confidence information appear in both themes. [Loading and confidence states](https://github.com/ngtiendat1105/Rag/commit/aa12edd)
+- Reviewed the 10 November team UI changes as context for the design system and testing work that followed. [Dark-mode contrast](https://github.com/ngtiendat1105/Rag/commit/cb28c22) · [Dark-mode styling](https://github.com/ngtiendat1105/Rag/commit/907fba2)

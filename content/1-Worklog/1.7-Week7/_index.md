@@ -1,57 +1,33 @@
 ---
-title: "Week 7 Worklog"
-date: 2024-01-01
-weight: 1
+title: "Week 7 - Connecting the frontend to APIs"
+date: 2026-10-26
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Dates (DD/MM/YYYY)** 26/10–01/11/2026
 
-### Week 7 Objectives:
+### Objective
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+Trace API data and response states from the frontend.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks for the week
 
+**Supplementary week** Frontend preparation or follow-up from the worklog outline.
 
-### Week 7 Achievements:
+Dates follow the weekly outline. Verified milestones include source links.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Day | Task | Start date | Completion date | References |
+| --- | --- | --- | --- | --- |
+| Mon | Map the chat, profile, feedback and document-preview endpoints. | 26/10/2026 | 26/10/2026 | [Legal AI – `/api/rag/chat` Route Handler](https://github.com/ngtiendat1105/Rag/blob/8838a8e/src/app/api/rag/chat/route.ts)<br>[Legal AI – `ragChatService.ts` frontend service](https://github.com/ngtiendat1105/Rag/blob/8838a8e/src/services/ragChatService.ts)<br>[Next.js 14 – Route Handlers](https://nextjs.org/docs/14/app/building-your-application/routing/route-handlers) |
+| Tue | Review the response types for answers, citations and preview URLs. | 27/10/2026 | 27/10/2026 | [Legal AI – `ragChatService.ts` frontend service](https://github.com/ngtiendat1105/Rag/blob/8838a8e/src/services/ragChatService.ts)<br>[TypeScript Handbook – Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)<br>[PR #8 · Source panel](https://github.com/ngtiendat1105/Rag/pull/8) |
+| Wed | Review HTTP errors and how the UI handles an expired session or unavailable RAG service. | 28/10/2026 | 28/10/2026 | [Legal AI – `/api/rag/chat` Route Handler](https://github.com/ngtiendat1105/Rag/blob/8838a8e/src/app/api/rag/chat/route.ts)<br>[MDN – Fetch, HTTP status handling and cancellation](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) |
+| Thu | Plan checks for cancellation, attachments and switching conversations. | 29/10/2026 | 29/10/2026 | [Legal AI – `/api/rag/chat` Route Handler](https://github.com/ngtiendat1105/Rag/blob/8838a8e/src/app/api/rag/chat/route.ts)<br>[MDN – Fetch, HTTP status handling and cancellation](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)<br>[PR #5 · Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5) |
+| Fri | Prepare mock responses for sourced answers, missing fields and network errors. | 30/10/2026 | 30/10/2026 | [Playwright – network request mocking](https://playwright.dev/docs/network)<br>[Legal AI – retrieval and deployment update on 27 October](https://github.com/ngtiendat1105/Rag/commit/d82041b) |
 
-* Successfully created and configured an AWS Free Tier account.
+### Outcomes and evidence
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Traced requests from the frontend through the Route Handler to RAG and responses back to chat.
+- Identified required and optional data for answers, citations and preview links.
+- Prepared checks for expired sessions, missing data, cancellation, attachments and retrying after errors. [Legal AI – retrieval and deployment update on 27 October](https://github.com/ngtiendat1105/Rag/commit/d82041b)

@@ -1,115 +1,104 @@
 ---
 title: "Proposal"
-date: 2024-01-01
+date: 2026-09-16
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-In this section, you need to summarize the contents of the workshop that you **plan** to conduct.
+# Legal AI — Vietnamese Legal and HR Policy Assistant
 
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+## 1. Executive summary
 
-### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
+Legal AI helps HR, administrative and legal teams search Vietnamese documents using natural-language questions. The system uses retrieval-augmented generation (RAG) to retrieve relevant passages before generating an answer. Users can inspect the document title, an excerpt and the article, clause or page when those details are available.
 
-### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
+The proposal combines a Next.js frontend on AWS Amplify Hosting with a FastAPI backend on AWS Lambda behind Amazon API Gateway. Amazon Bedrock provides Titan Text Embeddings V2 for vectors and Nova Lite for answer generation. Qdrant Cloud holds the retrieval index, Supabase PostgreSQL holds application data, and Resend delivers email OTPs. [Legal AI repository architecture](https://github.com/ngtiendat1105/Rag/blob/8838a8e/README.md)
 
-### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+## 2. Problem, objectives and scope
 
-### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+Laws, HR policies and internal guidelines are often spread across multiple files. People have to identify the authoritative document, find the relevant clause and check its version before using the information. Keyword search may miss differently worded passages. Generated answers need evidence that users can inspect.
 
-### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
+| Objective | Pilot scope |
+| --- | --- |
+| Support semantic search in Vietnamese | Index approved public documents and authorized internal material, prioritizing Markdown, text-based PDF and DOCX. |
+| Make supporting evidence easy to inspect | Return sources when suitable evidence is retrieved. Show an insufficient-evidence state and direct users to the original document or the relevant team when needed. |
+| Complete the user journey | Cover OTP sign-in, chat, source inspection and feedback on desktop and mobile. |
+| Evaluate practical value | Compare the time needed to find the correct source before and after using Legal AI on the same questions. Record citation accuracy and cases where the assistant should decline to answer. |
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+The frontend scope includes the homepage, sign-in and OTP, Chat Workspace, source panel, submission and error states, browser checks and the Amplify Next.js SSR build configuration. The team integrates these user journeys with the authentication API and RAG service so users can ask questions, inspect sources and submit feedback. [Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5) · [Source panel](https://github.com/ngtiendat1105/Rag/pull/8) · [Homepage and account screens](https://github.com/ngtiendat1105/Rag/pull/9)
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+## 3. Proposed architecture
 
-### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+<a href="/images/2-Proposal/legalai_architecture.png" target="_blank" rel="noopener" aria-label="Open the full-size Legal AI architecture diagram" style="display: block;">
+  <img src="/images/2-Proposal/legalai_architecture.png" alt="Legal AI architecture with Route 53, Amplify Hosting, API Gateway, Lambda, Bedrock, Qdrant Cloud, Supabase, email OTP, IAM and CloudWatch" width="1131" height="798" style="width: 100%; max-width: 1131px; height: auto;">
+</a>
 
-### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+*Legal AI target architecture.*
 
-### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
+| Component | Role in the solution |
+| --- | --- |
+| Amazon Route 53 and AWS Amplify Hosting | Route 53 manages DNS for the proposed custom domain `legalai.id.vn`. Amplify deploys Next.js SSR from Git branches and serves content through its managed CloudFront distribution. |
+| Next.js and Supabase PostgreSQL | Next.js provides the UI, verifies sessions and proxies requests through server routes. Supabase stores accounts, profiles, questions and feedback. Chat history currently persists in the browser. Account-based conversation sync is a design extension. |
+| Resend | Sends email OTPs from the server-side authentication route. |
+| Amazon API Gateway and AWS Lambda | API Gateway accepts requests from Next.js. Lambda runs the FastAPI backend and coordinates embeddings, retrieval and generation. The diagram uses a REST API for the cost scenario. |
+| Amazon Bedrock | Titan Text Embeddings V2 converts passages and questions to vectors. Nova Lite receives the question, retrieved context and citation instructions to draft an answer. |
+| Qdrant Cloud | Stores document vectors and metadata. The service searches by cosine similarity and filters results to the documents the user is authorized to query. |
+| AWS IAM and Amazon CloudWatch | IAM grants Lambda the execution permissions it needs. CloudWatch records errors and duration and supports alerts. |
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+The target configuration uses Titan V2 and a 1,024-dimensional Qdrant collection. The repository’s operations notes also describe an earlier 768-dimensional embedding configuration and an HTTP API. Verify the Lambda version, API Gateway configuration and vector collection before reporting the live deployment status. [Target configuration](https://github.com/ngtiendat1105/Rag/blob/8838a8e/README.md) · [Lambda operations notes](https://github.com/ngtiendat1105/Rag/blob/8838a8e/deployment/lambda/BEDROCK.md) · [Supabase schema](https://github.com/ngtiendat1105/Rag/blob/8838a8e/supabase/schema.sql) · [Chat history storage](https://github.com/ngtiendat1105/Rag/blob/8838a8e/src/store/chatStore.ts)
 
-### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+## 4. Data flow and technical implementation
 
-### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
+1. **Index documents.** Extract and normalize text, then split it by article, clause or section when a structure is available. Attach the title, version, page and source identifier. Generate vectors with Titan V2 and upload them to a dedicated Qdrant collection.
+2. **Verify the user and submit a question.** The user opens the Amplify app, signs in and verifies the email OTP. Next.js checks the session, validates the input and calls API Gateway from the server.
+3. **Retrieve evidence.** Lambda embeds the question using the same model and dimension as the indexed passages. Qdrant selects relevant excerpts using similarity and document access filters.
+4. **Generate and present the answer.** Nova Lite drafts an answer from the retrieved excerpts. The frontend presents the answer and sources in a format that users can read, copy or open when a document preview is available.
+5. **Monitor and handle exceptions.** Record request identifiers, duration and error categories in CloudWatch. When evidence is missing or an API fails, the interface shows the appropriate state and offers a retry where suitable.
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+Keep Resend, Supabase, Qdrant and internal API credentials on the server. Lambda accesses Bedrock through its execution role. Test expired sessions, insufficient evidence and timeouts alongside the successful chat path. [Titan Text Embeddings V2](https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html) · [Qdrant collections](https://qdrant.tech/documentation/manage-data/collections/) · [Amplify Hosting SSR support](https://docs.aws.amazon.com/amplify/hosting/userguide/server-side-rendering-amplify.html)
 
-Total: $0.7/month, $8.40/12 months
+## 5. Delivery timeline
 
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
+| Phase | Work | Output |
+| --- | --- | --- |
+| Weeks 1–4 | Review AWS, identify users and main journeys, and outline the homepage. | Frontend scope, user journey and initial layout. |
+| Weeks 5–7 | Build the initial frontend, sign-in and chat. Coordinate document preparation, indexing and the RAG data contract with the team. | Initial UI and a question-to-sourced-answer flow. |
+| Weeks 8–10 | Review Amplify and OTP, refine light and dark modes, source inspection and responsive layouts, and fix SSR build output. | Integrated interface, smoke checks and build evidence. |
+| Weeks 11–12 | Run regression checks, review issues and update technical notes, Proposal, Workshop and handoff demo steps. | Acceptance checklist, evidence and demo instructions. |
 
-### 7. Risk Assessment
-#### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
+The `.next` build correction and browser tests using mocked APIs are documented in the 17 November pull requests. [Amplify build PR](https://github.com/ngtiendat1105/Rag/pull/6) · [Frontend testing PR](https://github.com/ngtiendat1105/Rag/pull/9)
 
-#### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
+## 6. Cost estimate
 
-#### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
+The baseline uses reference rates for **US East (N. Virginia)** and **10,000 questions per month**. It assumes one API Gateway call, one Lambda invocation and one Next.js SSR request per question. Each question averages 100 embedding input tokens, 1,500 Nova Lite input tokens including context and 300 output tokens. The modeled Lambda and SSR durations are three seconds per request at 1 GB each.
 
-### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
-#### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+| Item | Monthly assumptions | Estimate (USD) |
+| --- | --- | ---: |
+| AWS Amplify Hosting and managed CloudFront | 20 build minutes, 0.2 GB of stored data, 2 GB served and 10,000 SSR requests. [Amplify Hosting pricing](https://aws.amazon.com/amplify/amplifyhosting/) | 2.17 |
+| Amazon Route 53 | One standard hosted zone. [Route 53 pricing](https://aws.amazon.com/route53/pricing/) | 0.50 |
+| Amazon API Gateway | 10,000 REST API calls at the reference Region’s per-call rate. [API Gateway pricing](https://aws.amazon.com/api-gateway/pricing/) | 0.04 |
+| AWS Lambda | 10,000 x86 invocations and 30,000 GB-seconds before free-tier allowances. [Lambda pricing](https://aws.amazon.com/lambda/pricing/) | 0.50 |
+| Bedrock Titan Text Embeddings V2 | One million embedding input tokens at USD 0.02 per million. [AWS Titan V2 pricing example](https://aws.amazon.com/blogs/machine-learning/get-started-with-amazon-titan-text-embeddings-v2-a-new-state-of-the-art-embeddings-model-on-amazon-bedrock/) | 0.02 |
+| Bedrock Nova Lite | 15 million input tokens at USD 0.06 per million and three million output tokens at USD 0.24 per million. [Bedrock pricing](https://aws.amazon.com/bedrock/pricing/) · [Nova Lite reference rates](https://aws.amazon.com/blogs/machine-learning/prompting-for-the-best-price-performance/) | 1.62 |
+| Amazon CloudWatch Logs | 0.1 GB ingested and 0.1 GB-month stored. [CloudWatch pricing](https://aws.amazon.com/cloudwatch/pricing/) | 0.05 |
+| Amazon ECR | 1 GB of storage for the Lambda container image. [ECR pricing](https://aws.amazon.com/ecr/pricing/) | 0.10 |
+| Qdrant Cloud, Supabase and Resend | Assumes usage stays within each free plan’s limits. [Qdrant](https://qdrant.tech/pricing/) · [Supabase](https://supabase.com/pricing) · [Resend](https://resend.com/pricing) | 0.00 |
+| **Estimated total** | **Uses unrounded values for individual line items** | **5.00** |
+
+At constant usage, the estimate is approximately **USD 60.05 over 12 months**. AWS discounts, domain registration, the initial full-corpus indexing run, out-of-scenario traffic, custom alarms and third-party plan upgrades are outside the estimate. Update the model with measured request duration, SSR usage and token counts from the pilot. [AWS Pricing Calculator](https://calculator.aws/)
+
+## 7. Risks and mitigations
+
+| Risk | Expected impact | Mitigation |
+| --- | --- | --- |
+| Unsupported answers, incorrect citations or outdated documents | High | Evaluate against reference questions and sources, track document versions and direct users to the original source when evidence is insufficient. |
+| Timeouts in Lambda, Bedrock or Qdrant | Medium to high | Measure layer-by-layer latency and cold starts, cap context size, test end-to-end timeouts and show clear error states. |
+| Embedding model or vector dimension mismatch | High | Keep the old and new collections separate. Verify the model, dimensions and retrieval behavior before shifting pilot traffic. |
+| Unauthorized document access or data exposure in logs | High | Enforce access in the API, filter retrieval by document scope, keep credentials server-side and log only necessary technical metadata. |
+| Higher token, request or logging costs | Medium | Use AWS Budgets alerts, limit request rates and track token counts, latency and log volume during the pilot. |
+
+## 8. Expected outcomes and acceptance criteria
+
+- Demonstrate email OTP, asking a question, reading a sourced answer, opening a document and submitting feedback on desktop and mobile.
+- Use test questions for valid sources, insufficient evidence, out-of-scope requests and service errors. Report correct citations, latency and frontend behavior for each case.
+- Deliver the architecture diagram, setup guide, pilot limits, build and testing evidence, and usage-based cost estimate.

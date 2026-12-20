@@ -1,59 +1,33 @@
 ---
-title: "Worklog Tuần 8"
-date: 2024-01-01
-weight: 1
+title: "Tuần 8 - Cấu hình AWS Amplify và luồng OTP"
+date: 2026-11-02
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Thời gian** 02/11–08/11/2026
 
-### Mục tiêu tuần 8:
+### Mục tiêu
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Nghiên cứu và cấu hình triển khai Next.js trên AWS Amplify, rà kết nối backend và xác thực OTP trên tên miền triển khai.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc cần triển khai trong tuần này
 
+**Nhật ký Word** Tuần 5 cùng khoảng ngày.
 
-### Kết quả đạt được tuần 8:
+Các ngày được phân theo đề cương tuần. Mốc đã xác nhận có nguồn đối chiếu.
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | Đọc `amplify.yml` và rà các bước cài dependency, build Next.js SSR và thu thập artifact. | 02/11/2026 | 02/11/2026 | [Cấu hình AWS](https://github.com/ngtiendat1105/Rag/commit/1565679)<br>[AWS Amplify · cấu hình build](https://docs.aws.amazon.com/amplify/hosting/userguide/build-settings.html)<br>[AWS Amplify · Next.js SSR](https://docs.aws.amazon.com/amplify/hosting/userguide/server-side-rendering-amplify.html) |
+| 3 | Đối chiếu bản cập nhật triển khai của nhóm ngày 03/11 và lỗi origin khi gọi OTP qua Amplify. | 03/11/2026 | 03/11/2026 | [Cấu hình AWS](https://github.com/ngtiendat1105/Rag/commit/1565679)<br>[Sửa origin OTP](https://github.com/ngtiendat1105/Rag/commit/bd79a8b) |
+| 4 | Rà biến môi trường phục vụ xác thực và kết nối frontend tới backend RAG. | 04/11/2026 | 04/11/2026 | [AWS Amplify · biến môi trường](https://docs.aws.amazon.com/amplify/hosting/userguide/environment-variables.html)<br>[Cấu hình AWS](https://github.com/ngtiendat1105/Rag/commit/1565679) |
+| 5 | Lập ca kiểm tra gửi mã, xác minh OTP và kết nối backend trên tên miền triển khai. | 05/11/2026 | 05/11/2026 | [Sửa origin OTP](https://github.com/ngtiendat1105/Rag/commit/bd79a8b)<br>[AWS Amplify · Next.js SSR](https://docs.aws.amazon.com/amplify/hosting/userguide/server-side-rendering-amplify.html) |
+| 6 | Tổng hợp checklist kiểm tra cấu hình Amplify, điều hướng và luồng hỏi đáp sau build. | 06/11/2026 | 06/11/2026 | [AWS Amplify · cấu hình build](https://docs.aws.amazon.com/amplify/hosting/userguide/build-settings.html)<br>[AWS Amplify · Next.js SSR](https://docs.aws.amazon.com/amplify/hosting/userguide/server-side-rendering-amplify.html) |
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Kết quả đạt được tuần 8
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Nắm quy trình build Next.js SSR bằng Amplify và các biến môi trường cần rà cho xác thực, API và backend RAG. [AWS Amplify · cấu hình build](https://docs.aws.amazon.com/amplify/hosting/userguide/build-settings.html) · [AWS Amplify · biến môi trường](https://docs.aws.amazon.com/amplify/hosting/userguide/environment-variables.html)
+- Đối chiếu bản sửa origin OTP trong cấu hình triển khai của nhóm ngày 03/11 và lập ca kiểm tra xác thực trên tên miền triển khai. [Sửa origin OTP](https://github.com/ngtiendat1105/Rag/commit/bd79a8b)
+- Tổng hợp checklist theo dõi build và các route chính. Bản sửa đầu ra `.next` có minh chứng ở tuần 10, ngày 17/11. [PR #6 · Build Amplify](https://github.com/ngtiendat1105/Rag/pull/6)

@@ -1,31 +1,55 @@
 ---
 title: "Blog 2"
-date: 2024-01-01
-weight: 1
+date: 2026-11-18
+weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-# SESSION POLICIES TRONG AMAZON EKS POD IDENTITY
+# CẤP QUYỀN CHO AWS LAMBDA GỌI AMAZON BEDROCK: HIỂU LEAST PRIVILEGE QUA MỘT ỨNG DỤNG RAG
 
-Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+Khi tìm hiểu cách xây dựng ứng dụng hỏi đáp bằng AWS, mình thấy Lambda thường là thành phần kết nối nhiều dịch vụ. Hàm nhận câu hỏi từ API Gateway, dùng một mô hình để tạo *embedding*, tìm dữ liệu liên quan trong cơ sở dữ liệu vector, rồi gọi mô hình ngôn ngữ trên Amazon Bedrock để tạo câu trả lời.
 
-Các điểm chính cần nắm:
+### 1. Quyền của Lambda khi chạy
 
-* Session policy là một IAM policy inline được chỉ định khi tạo hoặc cập nhật Pod Identity association.
-* Quyền hiệu quả = intersection (giao) giữa permissions của IAM role và session policy → session policy chỉ có thể thu hẹp, không thể mở rộng quyền.
-* Giúp tránh tình trạng over-permissioning khi reuse chung một IAM role cho nhiều workloads có nhu cầu khác nhau.
-* Hỗ trợ cả same-account và cross-account (qua IAM role chaining).
-* Giảm đáng kể số lượng IAM roles cần quản lý, tránh chạm giới hạn quota IAM trong cluster lớn.
-* Cấu hình dễ dàng qua AWS Management Console, AWS CLI hoặc AWS SDK khi tạo association giữa Kubernetes ServiceAccount và IAM role.
+Mỗi hàm Lambda có một *execution role* trong IAM. Role này xác định Lambda được phép truy cập những tài nguyên nào khi chạy. Lambda sử dụng thông tin xác thực tạm thời từ role, nên ứng dụng không cần lưu Access Key trong mã nguồn hay biến môi trường.
 
-Tính năng này đặc biệt hữu ích khi bạn có nhiều ứng dụng chạy trên cùng một IAM role nhưng cần giới hạn quyền khác nhau (ví dụ: một pod chỉ đọc S3 bucket cụ thể, pod khác chỉ gọi một số API nhất định).
+**Trust policy** cho phép dịch vụ Lambda đảm nhận role. **Permission policy** quy định những thao tác hàm được phép thực hiện và các tài nguyên tương ứng.
 
-...Hình ảnh...
+### 2. Cấp quyền Bedrock theo nhu cầu thực tế
 
-...Link...
+Để áp dụng nguyên tắc *Least Privilege*, nhóm cấp quyền gọi Bedrock theo các thao tác và tài nguyên cần cho **Titan Text Embeddings V2** và **Amazon Nova Lite**. Nếu gọi qua inference profile, phạm vi quyền phải tính cả profile và các Region đích. [Tài liệu AWS về inference profile](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html)
 
-...Hướng dẫn...
+Khi xem xét quyền, mình sẽ tự hỏi:
+
+* Lambda cần **gọi mô hình theo cách thông thường** hay cần **nhận phản hồi theo luồng**?
+* Ứng dụng thực sự sử dụng **những mô hình nào**?
+* Lambda gọi mô hình ở **region nào**, trực tiếp hay thông qua *inference profile*?
+
+Các câu trả lời này giúp xác định đúng thao tác và tài nguyên cần cho phép trong IAM policy. Nếu dùng inference profile, phạm vi quyền cần được kiểm tra theo profile và các region mà request có thể được chuyển đến.
+
+### 3. Quyền ghi log cần được xem riêng
+
+Ngoài Bedrock, Lambda còn cần gửi nhật ký thực thi đến CloudWatch Logs. Log giúp mình biết hàm đã chạy đến đâu, lời gọi nào thất bại và thông báo lỗi là gì. Đây là một nhóm quyền riêng với quyền gọi mô hình; AWS có policy `AWSLambdaBasicExecutionRole` để đáp ứng nhu cầu ghi log cơ bản.
+
+Sau khi cấu hình, mình sẽ chạy thử từng bước của ứng dụng và xem log. Nếu gặp `AccessDeniedException`, việc đầu tiên là kiểm tra role đang gắn với Lambda, thao tác bị từ chối, mô hình hoặc inference profile đang gọi và region sử dụng. Mở rộng toàn bộ quyền Bedrock chỉ để vượt qua một lỗi sẽ khiến mình khó biết ứng dụng thực sự cần quyền nào.
+
+![Cấp quyền AWS Lambda gọi Amazon Bedrock theo nguyên tắc Least Privilege](blog2.png)
+
+### Ảnh chụp bài đăng
+
+![Facebook Group Post Screenshot](2.1.jpg)
+![Facebook Group Post Screenshot](2.2.jpg)
+
+### Bài đăng gốc
+
+[Xem bài đăng trên AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj/posts/2368151937283098?locale=vi_VN)
+
+### Tài liệu tham khảo
+
+* **Lambda Execution Role**: <https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html>
+* **Bedrock và IAM**: <https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_service-with-iam.html>
+* **Lambda và CloudWatch Logs**: <https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html>
+* **Titan Text Embeddings V2**: <https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-text-embeddings-v2.html>
+* **Nova Lite**: <https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-lite.html>
+* **Quyền IAM cho cross-Region inference**: <https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html>
