@@ -60,7 +60,7 @@ Based on the architecture diagram below, the deployment and user interaction flo
 * **Step 6**: API Gateway triggers AWS Lambda to process the request and orchestrate data retrieval.
 * **Step 7**: AWS Lambda invokes the foundation model on Amazon Bedrock to generate an answer based on retrieved documents and returns the result to the UI.
 
-![Deploying a Web Interface for a RAG System with AWS Amplify Hosting and Amazon Route 53](Blog1.png)
+![Deploying a Web Interface for a RAG System with AWS Amplify Hosting and Amazon Route 53](/3-blogsposted/3.1-blog1/Blog1.png)
 
 ### 5. Key Deployment Notes
 
@@ -68,9 +68,9 @@ If the page loads and the chatbot fails to respond, check the deployment branchâ
 
 ### Community Post Screenshots
 
-![Facebook Group Post Screenshot](baipost1.png)
-![Facebook Group Post Screenshot](baipost1.2.png)
-![Facebook Group Post Screenshot](baipost1.3.png)
+![Facebook Group Post Screenshot](/3-blogsposted/3.1-blog1/baipost1.png)
+![Facebook Group Post Screenshot](/3-blogsposted/3.1-blog1/baipost1.2.png)
+![Facebook Group Post Screenshot](/3-blogsposted/3.1-blog1/baipost1.3.png)
 
 ### Original Post
 

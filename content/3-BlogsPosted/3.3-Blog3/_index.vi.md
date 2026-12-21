@@ -48,13 +48,13 @@ Chất lượng câu trả lời của chatbot phụ thuộc khá nhiều vào q
 
 Đối với văn bản pháp luật, việc lưu trữ Metadata cũng cần được chú ý. Ví dụ, cùng một nội dung nhưng thuộc hai văn bản có thời điểm hiệu lực khác nhau thì hệ thống cần có cơ chế lọc phù hợp để tránh sử dụng nhầm quy định. Ngoài ra, khi tài liệu truy xuất được chưa đủ căn cứ để trả lời, chatbot cần thông báo cho người dùng biết thay vì tự suy đoán thêm thông tin.
 
-![Hệ thống RAG trên AWS với Amazon Titan Text Embeddings V2 và Amazon Nova Lite](Blog-3-RAG-Bedrock.png)
+![Hệ thống RAG trên AWS với Amazon Titan Text Embeddings V2 và Amazon Nova Lite](/3-blogsposted/3.3-blog3/Blog-3-RAG-Bedrock.png)
 
 ### Ảnh chụp bài đăng
 
-![Ảnh chụp bài đăng trên nhóm AWS Study Group](3.1.jpg)
-![Ảnh chụp bài đăng trên nhóm AWS Study Group](3.2.jpg)
-![Ảnh chụp bài đăng trên nhóm AWS Study Group](3.3.jpg)
+![Ảnh chụp bài đăng trên nhóm AWS Study Group](/3-blogsposted/3.3-blog3/3.1.jpg)
+![Ảnh chụp bài đăng trên nhóm AWS Study Group](/3-blogsposted/3.3-blog3/3.2.jpg)
+![Ảnh chụp bài đăng trên nhóm AWS Study Group](/3-blogsposted/3.3-blog3/3.3.jpg)
 
 ### Bài đăng gốc
 

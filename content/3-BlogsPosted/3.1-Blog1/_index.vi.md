@@ -60,7 +60,7 @@ Dựa trên sơ đồ kiến trúc bên dưới, quá trình triển khai và s�
 * **Bước 6**: API Gateway kích hoạt AWS Lambda để xử lý yêu cầu và điều phối quá trình truy xuất dữ liệu.
 * **Bước 7**: AWS Lambda gọi mô hình trên Amazon Bedrock để tạo câu trả lời dựa trên thông tin đã truy xuất và trả kết quả về giao diện.
 
-![Triển khai web cho hệ thống RAG với AWS Amplify Hosting và Amazon Route 53](Blog1.png)
+![Triển khai web cho hệ thống RAG với AWS Amplify Hosting và Amazon Route 53](/3-blogsposted/3.1-blog1/Blog1.png)
 
 ### 5. Một số lưu ý khi triển khai
 
@@ -68,9 +68,9 @@ Nếu trang web mở được nhưng chatbot không trả lời, nhóm kiểm tr
 
 ### Ảnh chụp bài đăng
 
-![Facebook Group Post Screenshot](baipost1.png)
-![Facebook Group Post Screenshot](baipost1.2.png)
-![Facebook Group Post Screenshot](baipost1.3.png)
+![Facebook Group Post Screenshot](/3-blogsposted/3.1-blog1/baipost1.png)
+![Facebook Group Post Screenshot](/3-blogsposted/3.1-blog1/baipost1.2.png)
+![Facebook Group Post Screenshot](/3-blogsposted/3.1-blog1/baipost1.3.png)
 
 ### Bài đăng gốc
 

@@ -50,13 +50,13 @@ Answer quality depends heavily on data preparation and retrieval design. If chun
 
 For legal documents, storing accurate Metadata requires special attention. For example, when two documents address the same topic under different effective dates, proper filtering is necessary to avoid citing outdated rules. Additionally, when retrieved documents do not contain enough evidence to answer, the chatbot should inform the user instead of fabricating details.
 
-![RAG System on AWS with Amazon Titan Text Embeddings V2 and Amazon Nova Lite](Blog-3-RAG-Bedrock.png)
+![RAG System on AWS with Amazon Titan Text Embeddings V2 and Amazon Nova Lite](/3-blogsposted/3.3-blog3/Blog-3-RAG-Bedrock.png)
 
 ### Community Post Screenshots
 
-![Facebook Group Post Screenshot](3.1.jpg)
-![Facebook Group Post Screenshot](3.2.jpg)
-![Facebook Group Post Screenshot](3.3.jpg)
+![Facebook Group Post Screenshot](/3-blogsposted/3.3-blog3/3.1.jpg)
+![Facebook Group Post Screenshot](/3-blogsposted/3.3-blog3/3.2.jpg)
+![Facebook Group Post Screenshot](/3-blogsposted/3.3-blog3/3.3.jpg)
 ### Original Post
 
 [View the post on AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj/posts/2368372810594344?locale=vi_VN)

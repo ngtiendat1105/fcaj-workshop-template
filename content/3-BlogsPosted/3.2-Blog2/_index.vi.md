@@ -34,12 +34,12 @@ Ngoài Bedrock, Lambda còn cần gửi nhật ký thực thi đến CloudWatch 
 
 Sau khi cấu hình, mình sẽ chạy thử từng bước của ứng dụng và xem log. Nếu gặp `AccessDeniedException`, việc đầu tiên là kiểm tra role đang gắn với Lambda, thao tác bị từ chối, mô hình hoặc inference profile đang gọi và region sử dụng. Mở rộng toàn bộ quyền Bedrock chỉ để vượt qua một lỗi sẽ khiến mình khó biết ứng dụng thực sự cần quyền nào.
 
-![Cấp quyền AWS Lambda gọi Amazon Bedrock theo nguyên tắc Least Privilege](blog2.png)
+![Cấp quyền AWS Lambda gọi Amazon Bedrock theo nguyên tắc Least Privilege](/3-blogsposted/3.2-blog2/blog2.png)
 
 ### Ảnh chụp bài đăng
 
-![Facebook Group Post Screenshot](2.1.jpg)
-![Facebook Group Post Screenshot](2.2.jpg)
+![Facebook Group Post Screenshot](/3-blogsposted/3.2-blog2/2.1.jpg)
+![Facebook Group Post Screenshot](/3-blogsposted/3.2-blog2/2.2.jpg)
 
 ### Bài đăng gốc
 

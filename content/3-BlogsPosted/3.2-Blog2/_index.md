@@ -34,12 +34,12 @@ Beyond invoking Bedrock, Lambda needs to send execution logs to **Amazon CloudWa
 
 After configuration, test each step of the application and inspect the logs. If an `AccessDeniedException` occurs, check the role attached to Lambda, the denied action, the target model or inference profile ARN, and the active Region. Broadening permissions to full Bedrock access just to bypass an error obscures what permissions the application genuinely requires.
 
-![Granting AWS Lambda Permissions to Invoke Amazon Bedrock under Least Privilege](blog2.png)
+![Granting AWS Lambda Permissions to Invoke Amazon Bedrock under Least Privilege](/3-blogsposted/3.2-blog2/blog2.png)
 
 ### Community Post Screenshots
 
-![Facebook Group Post Screenshot](2.1.jpg)
-![Facebook Group Post Screenshot](2.2.jpg)
+![Facebook Group Post Screenshot](/3-blogsposted/3.2-blog2/2.1.jpg)
+![Facebook Group Post Screenshot](/3-blogsposted/3.2-blog2/2.2.jpg)
 
 ### Original Post
 
