@@ -1,33 +1,35 @@
 ---
 title: "Workshop"
-date: 2024-01-01
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+## Tự xây trợ lý tra cứu tài liệu trên AWS
 
+Trong bài thực hành này, bạn xây một trợ lý hỏi đáp dựa trên ba quy định giả định trong sổ tay nhân viên. Bạn sẽ viết chương trình lập chỉ mục tài liệu, API hỏi đáp và giao diện web. Người dùng đăng nhập bằng email và có thể mở đoạn trích ngay dưới câu trả lời.
 
-# Đảm bảo truy cập Hybrid an toàn đến S3 bằng cách sử dụng VPC endpoint
+> **Câu hỏi** Tôi gửi đề nghị đổi ca trước 26 giờ thì lịch đã đổi chưa?
+>
+> **Câu trả lời mong đợi** Bạn đã gửi đúng hạn. Lịch chỉ thay đổi khi trưởng ca xác nhận.
+>
+> **Nguồn cần tìm** Sổ tay nhân viên, mục 1 về đổi ca.
 
-#### Tổng quan
+## Các bước thực hành
 
-**AWS PrivateLink** cung cấp kết nối riêng tư đến các dịch vụ aws từ VPCs hoặc trung tâm dữ liệu (on-premise) mà không làm lộ lưu lượng truy cập ra ngoài public internet.
+- [5.1 · Thiết kế kiến trúc]({{< relref "/5-Workshop/5.1-Workshop-overview" >}})
+- [5.2 · Tạo dự án từ thư mục trống]({{< relref "/5-Workshop/5.2-Prerequisites" >}})
+- [5.3 · Xây kho tài liệu và bộ hỏi đáp]({{< relref "/5-Workshop/5.3-Knowledge-base" >}})
+- [5.4 · Đưa trợ lý lên web]({{< relref "/5-Workshop/5.4-Deployment" >}})
+- [5.5 · Kiểm thử và sửa lỗi]({{< relref "/5-Workshop/5.5-Validation" >}})
+- [5.6 · Dọn dẹp tài nguyên]({{< relref "/5-Workshop/5.6-Cleanup" >}})
 
-Trong bài lab này, chúng ta sẽ học cách tạo, cấu hình, và kiểm tra VPC endpoints để cho phép workload của bạn tiếp cận các dịch vụ AWS mà không cần đi qua Internet công cộng.
+Mỗi bước ghi rõ đường dẫn của các tệp cần tạo. Bạn có thể tải mã mẫu để đối chiếu với bài làm và dùng tài khoản thử nghiệm của mình để chạy.
 
-Chúng ta sẽ tạo hai loại endpoints để truy cập đến Amazon S3: gateway vpc endpoint và interface vpc endpoint. Hai loại vpc endpoints này mang đến nhiều lợi ích tùy thuộc vào việc bạn truy cập đến S3 từ môi trường cloud hay từ trung tâm dữ liệu (on-premise).
-+ **Gateway** - Tạo gateway endpoint để gửi lưu lượng đến Amazon S3 hoặc DynamoDB using private IP addresses. Bạn điều hướng lưu lượng từ VPC của bạn đến gateway endpoint bằng các bảng định tuyến (route tables)
-+ **Interface** - Tạo interface endpoint để gửi lưu lượng đến các dịch vụ điểm cuối (endpoints) sử dụng Network Load Balancer để phân phối lưu lượng. Lưu lượng dành cho dịch vụ điểm cuối được resolved bằng DNS.
+<a href="../../5-workshop/policy-assistant.zip" download>Tải mã mẫu hoàn chỉnh (ZIP)</a>
 
-#### Nội dung
+## Phạm vi và chi phí
 
-1. [Tổng quan về workshop](5.1-Workshop-overview/)
-2. [Chuẩn bị](5.2-Prerequiste/)
-3. [Truy cập đến S3 từ VPC](5.3-S3-vpc/)
-4. [Truy cập đến S3 từ TTDL On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (làm thêm)](5.5-Policy/)
-6. [Dọn dẹp tài nguyên](5.6-Cleanup/)
+Bạn có thể hoàn thành bước tách tài liệu bằng Python trên máy. Từ mục 5.3.2, bạn cần tài khoản dịch vụ và có thể phát sinh phí khi gọi mô hình, lưu dữ liệu và triển khai ứng dụng. Dùng một môi trường riêng, đặt cảnh báo ngân sách và thực hiện mục 5.6 sau buổi học.
+
+Các tài khoản được cấp quyền tra cứu cùng một sổ tay giả định. Hệ thống xử lý từng câu hỏi riêng và hiển thị tối đa một đoạn trích. Để đưa tài liệu thật vào ứng dụng, cần bổ sung phân quyền theo tài liệu và kiểm tra chất lượng câu trả lời.

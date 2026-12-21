@@ -1,19 +1,30 @@
 ---
-title : "Giới thiệu"
-date : 2024-01-01 
-weight : 1
-chapter : false
-pre : " <b> 5.1. </b> "
+title: "Thiết kế kiến trúc"
+weight: 1
+chapter: false
+pre: " <b> 5.1. </b> "
 ---
 
-#### Giới thiệu về VPC Endpoint
+## Luồng xử lý câu hỏi
 
-+ Điểm cuối VPC (endpoint) là thiết bị ảo. Chúng là các thành phần VPC có thể mở rộng theo chiều ngang, dự phòng và có tính sẵn sàng cao. Chúng cho phép giao tiếp giữa tài nguyên điện toán của bạn và dịch vụ AWS mà không gây ra rủi ro về tính sẵn sàng.
-+ Tài nguyên điện toán đang chạy trong VPC có thể truy cập Amazon S3 bằng cách sử dụng điểm cuối Gateway. Interface Endpoint  PrivateLink có thể được sử dụng bởi tài nguyên chạy trong VPC hoặc tại TTDL.
+<img src="../../../5-workshop/5.1-workshop-overview/legalai-vi.svg" alt="Trình duyệt gửi mã phiên qua API Gateway tới Lambda. Lambda xác thực với Supabase và gọi Bedrock cùng Qdrant.">
 
-#### Tổng quan về workshop
-Trong workshop này, bạn sẽ sử dụng hai VPC.
-+ **"VPC Cloud"** dành cho các tài nguyên cloud như Gateway endpoint và EC2 instance để kiểm tra.
-+ **"VPC On-Prem"** mô phỏng môi trường truyền thống như nhà máy hoặc trung tâm dữ liệu của công ty. Một EC2 Instance chạy phần mềm StrongSwan VPN đã được triển khai trong "VPC On-prem" và được cấu hình tự động để thiết lập đường hầm VPN Site-to-Site với AWS Transit Gateway. VPN này mô phỏng kết nối từ một vị trí tại TTDL (on-prem) với AWS cloud. Để giảm thiểu chi phí, chỉ một phiên bản VPN được cung cấp để hỗ trợ workshop này. Khi lập kế hoạch kết nối VPN cho production workloads của bạn, AWS khuyên bạn nên sử dụng nhiều thiết bị VPN để có tính sẵn sàng cao.
+Trình duyệt tải trang Next.js tĩnh từ AWS Amplify. Khi người dùng nhập email, Supabase Auth gửi mã dùng một lần (OTP) qua Resend. Sau khi người dùng xác nhận mã, trình duyệt nhận một mã phiên có thời hạn.
 
-![overview](/images/5-Workshop/5.1-Workshop-overview/diagram1.png)
+Khi người dùng gửi câu hỏi, trình duyệt chuyển câu hỏi và mã phiên đến Lambda qua API Gateway. FastAPI chạy trên Lambda, xác thực phiên với Supabase rồi mới gọi Bedrock và Qdrant.
+
+## Tách việc chuẩn bị tài liệu khỏi việc trả lời
+
+| Thời điểm | Việc bạn sẽ lập trình | Kết quả |
+|---|---|---|
+| Khi cập nhật sổ tay | Tách theo tiêu đề, dùng Titan chuyển từng đoạn thành một dãy số gọi là vector, lưu vào Qdrant | Một bản ghi cho mỗi quy định |
+| Khi có câu hỏi | Dùng cùng mô hình Titan để biểu diễn câu hỏi, tìm hai đoạn có nghĩa gần nhất | Hai đoạn ứng viên |
+| Khi viết câu trả lời | Đưa hai đoạn và câu hỏi cho Nova Lite. Kiểm tra mã đoạn Nova chọn trước khi trả văn bản gốc | Câu trả lời kèm nguồn hoặc thông báo thiếu căn cứ |
+
+Đây là kỹ thuật **RAG** (Retrieval-Augmented Generation). Bạn có thể cập nhật sổ tay bằng cách lập lại chỉ mục mà không cần huấn luyện lại mô hình.
+
+## Quy ước giữa giao diện và API
+
+`GET /health` giúp kiểm tra kết nối. `POST /api/chat` nhận một trường `question` và yêu cầu mã phiên trong tiêu đề `Authorization`. Khi thiếu căn cứ, API trả `answer: null` và `sources: []`. Khi dịch vụ gặp sự cố, API trả mã lỗi HTTP để giao diện hiển thị lỗi.
+
+**Tiếp theo** · [5.2 · Tạo dự án từ thư mục trống]({{< relref "/5-Workshop/5.2-Prerequisites" >}})

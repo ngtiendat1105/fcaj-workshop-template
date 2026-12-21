@@ -1,31 +1,35 @@
 ---
 title: "Workshop"
-date: 2024-01-01
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# Secure Hybrid Access to S3 using VPC Endpoints
+## Build a document assistant on AWS from scratch
 
-#### Overview
+In this workshop, you will build an assistant that answers questions about three fictional staff policies. You will write the document indexing code, the question-answering API and the web interface. Users sign in by email and can open the cited passage below the answer.
 
-**AWS PrivateLink** provides private connectivity to AWS services from VPCs and your on-premises networks, without exposing your traffic to the Public Internet.
+> **Question** I requested a shift swap 26 hours in advance. Has my schedule changed?
+>
+> **Expected answer** You met the deadline. The schedule changes only after the shift supervisor confirms.
+>
+> **Source to look for** Staff handbook, section 1 on shift swaps.
 
-In this lab, you will learn how to create, configure, and test VPC endpoints that enable your workloads to reach AWS services without traversing the Public Internet.
+## Workshop steps
 
-You will create two types of endpoints to access Amazon S3: a Gateway VPC endpoint, and an Interface VPC endpoint. These two types of VPC endpoints offer different benefits depending on if you are accessing Amazon S3 from the cloud or your on-premises location
-+ **Gateway** - Create a gateway endpoint to send traffic to Amazon S3 or DynamoDB using private IP addresses.You route traffic from your VPC to the gateway endpoint using route tables.
-+ **Interface** - Create an interface endpoint to send traffic to endpoint services that use a Network Load Balancer to distribute traffic. Traffic destined for the endpoint service is resolved using DNS.
+- [5.1 · Design the architecture]({{< relref "/5-Workshop/5.1-Workshop-overview" >}})
+- [5.2 · Create an empty project]({{< relref "/5-Workshop/5.2-Prerequisites" >}})
+- [5.3 · Build the knowledge base and answer engine]({{< relref "/5-Workshop/5.3-Knowledge-base" >}})
+- [5.4 · Publish the assistant]({{< relref "/5-Workshop/5.4-Deployment" >}})
+- [5.5 · Test and troubleshoot]({{< relref "/5-Workshop/5.5-Validation" >}})
+- [5.6 · Clean up resources]({{< relref "/5-Workshop/5.6-Cleanup" >}})
 
-#### Content
+Each step lists the files to create. You can download the example to compare it with your work and run it using your own test accounts.
 
-1. [Workshop overview](5.1-Workshop-overview)
-2. [Prerequiste](5.2-Prerequiste/)
-3. [Access S3 from VPC](5.3-S3-vpc/)
-4. [Access S3 from On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (Bonus)](5.5-Policy/)
-6. [Clean up](5.6-Cleanup/)
+<a href="./policy-assistant.zip" download>Download the complete example (ZIP)</a>
+
+## Scope and cost
+
+You can split the documents locally with Python. Starting in section 5.3.2, you need service accounts and may incur charges for model calls, storage and deployment. Use a separate environment, set a budget alert and follow section 5.6 when you finish.
+
+Authorized accounts share the same fictional handbook. The assistant handles each question separately and cites at most one passage. Before adding real documents, implement document-level permissions and evaluate answer quality.

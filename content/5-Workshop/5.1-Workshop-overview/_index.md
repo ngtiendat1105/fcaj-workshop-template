@@ -1,18 +1,30 @@
 ---
-title : "Introduction"
-date : 2024-01-01 
-weight : 1 
-chapter : false
-pre : " <b> 5.1. </b> "
+title: "Design the architecture"
+weight: 1
+chapter: false
+pre: " <b> 5.1. </b> "
 ---
 
-#### VPC endpoints
-+ **VPC endpoints** are virtual devices. They are horizontally scaled, redundant, and highly available VPC components. They allow communication between your compute resources and AWS services without imposing availability risks.
-+ Compute resources running in VPC can access  **Amazon S3**  using a Gateway endpoint. PrivateLink interface endpoints can be used by compute resources running in VPC or on-premises.
+## Trace a question through the system
 
-#### Workshop overview
-In this workshop, you will use two VPCs. 
-+ **"VPC Cloud"** is for cloud resources such as a  **Gateway endpoint** and an EC2 instance to test with. 
-+ **"VPC On-Prem"** simulates an on-premises environment such as a factory or corporate datacenter. An EC2 instance running strongSwan VPN software has been deployed in "VPC On-prem" and automatically configured to establish a Site-to-Site VPN tunnel with AWS Transit Gateway. This VPN simulates connectivity from an on-premises location to the AWS cloud. To minimize costs, only one VPN instance is provisioned to support this workshop. When planning VPN connectivity for your production workloads, AWS recommends using multiple VPN devices for high availability.
+<img src="./legalai-en.svg" alt="The browser sends the token through API Gateway to Lambda, which checks Supabase and calls Bedrock and Qdrant.">
 
-![overview](/images/5-Workshop/5.1-Workshop-overview/diagram1.png)
+The browser loads a static Next.js site from AWS Amplify. When someone enters an email address, Supabase Auth sends a one-time password (OTP) through Resend. Verifying the code gives the browser a temporary access token.
+
+The browser sends the question and token to Lambda through API Gateway. FastAPI runs on Lambda and checks the session with Supabase before calling Bedrock and Qdrant.
+
+## Separate document preparation from answering
+
+| When | What you will implement | Result |
+|---|---|---|
+| The handbook changes | Split by heading, use Titan to turn each passage into a list of numbers called a vector, then store it in Qdrant | One record per policy |
+| A question arrives | Use the same Titan model for the question and find the two closest passages by meaning | Two candidate passages |
+| The assistant replies | Give Nova Lite the passages and question. Check the selected identifier before returning the original text | An answer with evidence or an indication that evidence is insufficient |
+
+This technique is called **retrieval-augmented generation (RAG)**. You can update the handbook by rebuilding the index without retraining the model.
+
+## Define the interface between the website and API
+
+`GET /health` checks connectivity. `POST /api/chat` accepts a `question` field and requires the session token in the `Authorization` header. When evidence is insufficient, the API returns `answer: null` and `sources: []`. A service failure returns an HTTP error that the interface can display.
+
+**Next** · [5.2 · Create an empty project]({{< relref "/5-Workshop/5.2-Prerequisites" >}})

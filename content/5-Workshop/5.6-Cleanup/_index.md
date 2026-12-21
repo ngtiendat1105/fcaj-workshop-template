@@ -1,32 +1,28 @@
 ---
-title : "Clean up"
-date : 2024-01-01
-weight : 6
-chapter : false
-pre : " <b> 5.6. </b> "
+title: "Clean up resources"
+weight: 6
+chapter: false
+pre: " <b> 5.6. </b> "
 ---
-Congratulations on completing this workshop! 
-In this workshop, you learned architecture patterns for accessing Amazon S3 without using the Public Internet. 
-+ By creating a gateway endpoint, you enabled direct communication between EC2 resources and Amazon S3, without traversing an Internet Gateway. 
-+ By creating an interface endpoint you extended S3 connectivity to resources running in your on-premises data center via AWS Site-to-Site VPN or Direct Connect. 
 
-#### clean up
-1. Navigate to Hosted Zones on the left side of Route 53 console. Click the name of *s3.us-east-1.amazonaws.com* zone. Click Delete and confirm deletion by typing delete. 
+## Finish the workshop
 
-![hosted zone](/images/5-Workshop/5.6-Cleanup/delete-zone.png)
+If you only split the documents locally, save the source files and close PowerShell. If you deployed the lab, save the test results and verify the AWS account, Region, resource names and test API ID before cleanup.
 
-2. Disassociate the Route 53 Resolver Rule - myS3Rule from "VPC Onprem" and Delete it. 
+```powershell
+$region = "us-east-1"
+aws sts get-caller-identity
+aws apigatewayv2 get-apis --region $region --query "Items[?Name=='handbook-lab-http'].[Name,ApiId]"
+aws lambda list-functions --region $region --query "Functions[?FunctionName=='handbook-lab'].FunctionArn"
+aws ecr describe-repositories --region $region --query "repositories[?repositoryName=='handbook-lab'].repositoryUri"
+```
 
-![hosted zone](/images/5-Workshop/5.6-Cleanup/vpc.png)
+1. **Amplify and API Gateway.** Remove the test site and API by their recorded IDs. For shared services, remove only the parts dedicated to this exercise.
+2. **Lambda and ECR.** Remove the test function first, then its image and dedicated repository. Set retention or delete the function’s CloudWatch log group if no longer needed.
+3. **IAM.** Detach lab-specific policies and remove the test role once no resources reference it.
+4. **Qdrant.** Remove both the initial and 48-hour test collections. Revoke read and write keys and check whether a dedicated cluster can still incur charges.
+5. **Supabase and Resend.** Revoke the dedicated SMTP key and remove the test user. Delete a project only after confirming that it has no shared data. Preserve DNS records used by other services.
 
-4. Open the CloudFormation console  and delete the two CloudFormation Stacks that you created for this lab:
-+ PLOnpremSetup
-+ PLCloudSetup
+Repeat the inventory, review Amplify and external services and check billing once usage updates. Keep `.env.example` files for future builds and clear revoked secrets from your workstation.
 
-![delete stack](/images/5-Workshop/5.6-Cleanup/delete-stack.png)
-
-5. Delete S3 buckets
-+ Open S3 console
-+ Choose the bucket we created for the lab, click and confirm empty. Click delete and confirm delete.
-
-![delete s3](/images/5-Workshop/5.6-Cleanup/delete-s3.png)
+**Return to** · [5 · Workshop]({{< relref "/5-Workshop/" >}})
