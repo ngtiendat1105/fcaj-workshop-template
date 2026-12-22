@@ -7,11 +7,11 @@ chapter: false
 
 # Báo cáo thực tập
 ### Thông tin sinh viên:
-&emsp; **Họ và tên:** Phạm Xuân Tuấn
+&emsp; **Họ và tên:** Nguyễn Tiến Đạt
 
-&emsp; **Số điện thoại:** 0397328552
+&emsp; **Số điện thoại:** 0394534205
 
-&emsp; **Email:** phamtuan8552@gmail.com
+&emsp; **Email:** ngtiendatt1105@gmail.com
 
 &emsp; **Trường:** Đại học Nguyễn Tất Thành
 

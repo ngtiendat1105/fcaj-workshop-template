@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Kỳ thực tập diễn ra từ **26/08 đến 05/12/2026**. Trong [Legal AI](https://github.com/ngtiendat1105/Rag), em phụ trách frontend cho ứng dụng hỏi đáp pháp lý sử dụng Next.js và React. Nội dung theo sát luồng người dùng từ trang chủ, đăng nhập và OTP đến Chat Workspace, nguồn trích dẫn, phản hồi và các màn quản trị. Các tuần cuối tập trung vào AWS Amplify, tối ưu giao diện, kiểm thử và tài liệu bàn giao.
+Trong thời gian từ **26/08 đến 05/12/2026**, em tham gia dự án [Legal AI](https://github.com/ngtiendat1105/Rag) với vai trò phát triển frontend. Công việc tập trung vào việc xây dựng ứng dụng hỏi đáp pháp lý bằng Next.js và React, từ giao diện trang chủ, đăng nhập OTP đến Chat Workspace, phần hiển thị nguồn trích dẫn và các màn hình quản trị. Bên cạnh việc phát triển tính năng, em còn tìm hiểu AWS Amplify, điều chỉnh giao diện, kiểm thử và chuẩn bị tài liệu bàn giao.
 
-Nhật ký gồm 12 tuần. Các mốc đã xác nhận có nguồn đối chiếu.
+Phần nhật ký được sắp xếp theo 12 tuần, ghi lại các công việc chính và kết quả đạt được trong từng giai đoạn.
 
 | Tuần | Thời gian | Nội dung |
 | --- | --- | --- |

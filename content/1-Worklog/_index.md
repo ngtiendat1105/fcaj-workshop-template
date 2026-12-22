@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-The internship ran from **26 August to 5 December 2026**. My role on [Legal AI](https://github.com/ngtiendat1105/Rag) was frontend development for a legal question-answering app built with Next.js and React. The worklog follows users from the homepage through sign-in, OTP, Chat Workspace, source inspection, feedback and administration. The final topics cover AWS Amplify, UI refinement, testing and handoff documentation.
+From **26 August to 5 December 2026**, I worked on [Legal AI](https://github.com/ngtiendat1105/Rag) as a frontend developer. The project is a legal question-answering application built with Next.js and React. My work covered the main user journey, including the homepage, sign-in and OTP, Chat Workspace, citation display and administration screens. I also worked with AWS Amplify, refined the interface, tested the main flows and prepared handoff documentation.
 
-The worklog covers 12 weeks. Verified milestones link to their evidence.
+The following 12-week worklog presents the main tasks and outcomes from each stage of the internship.
 
 | Week | Dates (DD/MM/YYYY) | Topic |
 | --- | --- | --- |

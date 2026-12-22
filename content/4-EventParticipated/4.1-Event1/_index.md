@@ -37,8 +37,7 @@ For my frontend work on LegalAI, I want to define three chat behaviors before im
     <figcaption>Opening slide in the conference hall.</figcaption>
   </figure>
   <figure style="margin: 0;">
-    <a href="/images/4-EventParticipated/event-1/ban-tham-du.png"><img src="/images/4-EventParticipated/event-1/ban-tham-du.png" loading="lazy" alt="Attendee table with a notepad and pencil" style="display: block; width: 100%; height: auto; margin: 0;"></a>
-    <figcaption>Attendee table at the event.</figcaption>
+    <a href="/images/4-EventParticipated/event-1/event1.png"><img src="/images/4-EventParticipated/event-1/event1.png" loading="lazy" alt="AWS event badge" style="display: block; width: 100%; height: auto; margin: 0;"></a>
   </figure>
 </div>
 

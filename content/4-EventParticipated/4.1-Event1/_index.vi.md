@@ -37,8 +37,7 @@ Liên hệ với phần frontend của LegalAI, em muốn mô tả trước các
     <figcaption>Màn hình giới thiệu sự kiện tại hội trường.</figcaption>
   </figure>
   <figure style="margin: 0;">
-    <a href="/images/4-EventParticipated/event-1/ban-tham-du.png"><img src="/images/4-EventParticipated/event-1/ban-tham-du.png" loading="lazy" alt="Bàn ngồi tại sự kiện với giấy ghi chú và bút" style="display: block; width: 100%; height: auto; margin: 0;"></a>
-    <figcaption>Bàn ngồi tại sự kiện.</figcaption>
+    <a href="/images/4-EventParticipated/event-1/event1.png"><img src="/images/4-EventParticipated/event-1/event1.png" loading="lazy" alt="Thẻ tham dự sự kiện AWS" style="display: block; width: 100%; height: auto; margin: 0;"></a>
   </figure>
 </div>
 

@@ -8,11 +8,11 @@ chapter: false
 
 ### Student Information
 
-&emsp; **Full Name:** Phạm Xuân Tuấn
+&emsp; **Full Name:** Nguyen Tien Dat
 
-&emsp; **Phone Number:** 0397328552
+&emsp; **Phone Number:** 0394534205
 
-&emsp; **Email:** phamtuan8552@gmail.com
+&emsp; **Email:** ngtiendatt1105@gmail.com
 
 &emsp; **University:** Nguyen Tat Thanh University
 
