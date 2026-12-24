@@ -6,24 +6,27 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-From August 26 to December 5, 2026, I worked on the LegalAI frontend through First Cloud AI Journey. My work focused on the chat interface, citation panel, OTP entry and feedback for individual messages. [Worklog]({{< relref "/1-Worklog/" >}})
+### When can I call a feature complete?
 
-| No. | Criterion | Description | Good | Fair | Average |
-| --- | --- | --- | --- | --- | --- |
-| 1 | **Technical knowledge and skills** | I used Next.js, React and TypeScript to build the chat interface and citation panel. Users can read an excerpt, copy its citation or open the document. [Citation panel PR](https://github.com/ngtiendat1105/Rag/pull/8) | ✅ | ☐ | ☐ |
-| 2 | **Ability to learn** | I studied how Amplify packages Next.js SSR apps, adjusted the build output and checked that a local build produced the `.next` directory. [Build configuration PR](https://github.com/ngtiendat1105/Rag/pull/6) | ✅ | ☐ | ☐ |
-| 3 | **Initiative** | I tested Vietnamese typing and adjusted Enter handling so users can finish composing accented characters before submitting a question. [Chat interface PR](https://github.com/ngtiendat1105/Rag/pull/5) | ✅ | ☐ | ☐ |
-| 4 | **Responsibility** | I tested Like, Dislike and retry after failure before handing over the feedback fix. [Feedback fix PR](https://github.com/ngtiendat1105/Rag/pull/13) | ✅ | ☐ | ☐ |
-| 5 | **Discipline** | I kept a weekly worklog and recorded changes in pull requests. I need to record local and preview results immediately after each check. [Week 12 worklog]({{< relref "/1-Worklog/1.12-Week12/" >}}) | ☐ | ✅ | ☐ |
-| 6 | **Willingness to improve** | I reviewed keyboard interaction and the layout on smaller screens after building the citation panel. [Week 11 worklog]({{< relref "/1-Worklog/1.11-Week11/" >}}) | ✅ | ☐ | ☐ |
-| 7 | **Communication** | I documented how to run the frontend and prepared the demo flow. My bug reports can be clearer about the input, expected result and actual result. [Week 12 worklog]({{< relref "/1-Worklog/1.12-Week12/" >}}) | ☐ | ✅ | ☐ |
-| 8 | **Teamwork** | I checked how the interface uses the API fields for answers, citations and previews. I would agree earlier with the team on how to handle missing sources and expired sessions. [Week 7 worklog]({{< relref "/1-Worklog/1.7-Week7/" >}}) | ☐ | ✅ | ☐ |
-| 9 | **Professional conduct** | In the handover notes, I recorded which cases I checked locally with a mocked API and which error still occurred on Amplify Preview. [Week 12 worklog]({{< relref "/1-Worklog/1.12-Week12/" >}}) | ✅ | ☐ | ☐ |
-| 10 | **Problem-solving** | I identified and fixed a feedback state bug that affected individual messages. The fix was merged into `main`. [Feedback fix PR](https://github.com/ngtiendat1105/Rag/pull/13) | ✅ | ☐ | ☐ |
-| 11 | **Contribution to the project and workshop** | My frontend work covered OTP entry, submitting questions and opening sources. These flows also provided examples to compare with the team’s lab. [Team workshop]({{< relref "/5-Workshop/" >}}) | ☐ | ✅ | ☐ |
-| 12 | **Overall** | I completed the main changes to the chat interface and citation panel. I need more time to test against a real backend in a deployed environment. | ✅ | ☐ | ☐ |
+In my [final week]({{< relref "/1-Worklog/1.12-Week12/" >}}), I fixed how Legal AI tracked feedback on individual replies. I could like a reply, dislike it and retry a failed submission locally with a mock API. The Amplify Preview build for [the same change](https://github.com/ngtiendat1105/Rag/pull/13) failed.
 
-### Needs Improvement
+That experience changed how I report test results. Saying “I tested it” leaves the next person guessing. I want my handoff notes to say what I tried, which data I used and which steps still need to run against the live backend.
 
-- **Testing in a deployed environment.** I tested the interface at viewport widths of 320 to 1440 px with a mocked API. The next step is to check sign-in, question answering and source viewing in a test environment with a real backend. [UI testing PR](https://github.com/ngtiendat1105/Rag/pull/9)
-- **Tracking build failures.** I tested the feedback fix locally, and Amplify Preview reported a build failure. Next time I will save the error with the relevant commit and record which steps passed so the team can continue the investigation. [Week 12 worklog]({{< relref "/1-Worklog/1.12-Week12/" >}})
+### Two details I got right
+
+**Typing a question in Vietnamese.** Pressing Enter can confirm a word while the input method is still composing it. I adjusted the [Chat Workspace input](https://github.com/ngtiendat1105/Rag/pull/5) so that pressing Enter at that point would not send an unfinished question. I appreciate that small change every time I type a long question.
+
+**Checking an answer against its source.** When I built the [citation panel](https://github.com/ngtiendat1105/Rag/pull/8), I wanted readers to find the exact passage behind an answer. I used React and TypeScript to display excerpts and let readers copy citations or open documents. I then checked how those controls worked with a keyboard and on small screens.
+
+### How I rate my work
+
+| Skill | Rating | Evidence |
+| --- | --- | --- |
+| Development and debugging | Good | I fixed feedback on individual replies and tested retries after a failed submission. |
+| Independent learning | Good | I studied how Amplify packages Next.js applications and [checked the build output](https://github.com/ngtiendat1105/Rag/pull/6) locally. |
+| Teamwork | Fairly good | I need to agree with the API developer earlier on how to handle excerpts that lack a preview link. |
+| Documentation and handoff | Fairly good | I collected demo steps and pull requests, but I still need to record results as soon as each test finishes. |
+
+### What I will do on my next project
+
+I will test one short user journey as soon as the first deployment is ready. For Legal AI, I would sign in with an OTP, ask a question and open the cited document. Then I would ask a teammate to repeat those steps using my notes. Any point where they need to ask me a question tells me where the instructions need work.

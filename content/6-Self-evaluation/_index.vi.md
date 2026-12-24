@@ -6,24 +6,27 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Từ 26/08 đến 05/12/2026, em phụ trách frontend của LegalAI trong chương trình First Cloud AI Journey. Phần em làm tập trung vào giao diện chat, bảng nguồn trích dẫn, luồng nhập OTP và phản hồi theo từng tin nhắn. [Nhật ký công việc]({{< relref "/1-Worklog/" >}})
+### Khi nào em có thể nói một tính năng đã hoàn thành?
 
-| STT | Tiêu chí | Mô tả | Tốt | Khá | Trung bình |
-| --- | --- | --- | --- | --- | --- |
-| 1 | **Kiến thức và kỹ năng chuyên môn** | Em dùng Next.js, React và TypeScript để xây giao diện chat và bảng nguồn. Người dùng có thể đọc đoạn trích, sao chép trích dẫn hoặc mở tài liệu. [PR bảng nguồn](https://github.com/ngtiendat1105/Rag/pull/8) | ✅ | ☐ | ☐ |
-| 2 | **Khả năng học hỏi** | Em tìm hiểu cách đóng gói Next.js SSR trên Amplify, sửa cấu hình đầu ra và kiểm tra thư mục `.next` sau khi build trên máy. [PR cấu hình build](https://github.com/ngtiendat1105/Rag/pull/6) | ✅ | ☐ | ☐ |
-| 3 | **Chủ động** | Em kiểm tra thao tác gõ tiếng Việt và chỉnh cách xử lý phím Enter để người dùng có thể hoàn tất việc nhập dấu trước khi gửi câu hỏi. [PR giao diện chat](https://github.com/ngtiendat1105/Rag/pull/5) | ✅ | ☐ | ☐ |
-| 4 | **Tinh thần trách nhiệm** | Em kiểm tra lại Like, Dislike và thao tác thử lại sau lỗi trước khi bàn giao bản sửa phản hồi. [PR sửa phản hồi](https://github.com/ngtiendat1105/Rag/pull/13) | ✅ | ☐ | ☐ |
-| 5 | **Kỷ luật** | Em ghi công việc theo tuần và dùng pull request để theo dõi thay đổi. Em cần ghi kết quả chạy trên máy và trên Preview ngay sau mỗi lần kiểm tra. [Nhật ký tuần 12]({{< relref "/1-Worklog/1.12-Week12/" >}}) | ☐ | ✅ | ☐ |
-| 6 | **Tính cầu tiến** | Em rà lại thao tác dùng bàn phím và bố cục trên màn hình nhỏ sau khi dựng xong bảng nguồn. [Nhật ký tuần 11]({{< relref "/1-Worklog/1.11-Week11/" >}}) | ✅ | ☐ | ☐ |
-| 7 | **Giao tiếp** | Em tổng hợp cách chạy frontend và kịch bản demo. Khi báo lỗi, em cần ghi rõ dữ liệu đầu vào, kết quả mong đợi và kết quả thực tế. [Nhật ký tuần 12]({{< relref "/1-Worklog/1.12-Week12/" >}}) | ☐ | ✅ | ☐ |
-| 8 | **Hợp tác nhóm** | Em đối chiếu cách giao diện dùng dữ liệu API cho câu trả lời, trích dẫn và bản xem trước. Em cần thống nhất sớm với nhóm cách hiển thị khi thiếu nguồn hoặc hết phiên. [Nhật ký tuần 7]({{< relref "/1-Worklog/1.7-Week7/" >}}) | ☐ | ✅ | ☐ |
-| 9 | **Ứng xử chuyên nghiệp** | Khi bàn giao, em ghi rõ ca nào đã thử trên máy với API mô phỏng và lỗi nào còn gặp trên Amplify Preview. [Nhật ký tuần 12]({{< relref "/1-Worklog/1.12-Week12/" >}}) | ✅ | ☐ | ☐ |
-| 10 | **Tư duy giải quyết vấn đề** | Em xác định và sửa lỗi trạng thái phản hồi ở từng tin nhắn. Bản sửa đã được gộp vào `main`. [PR sửa phản hồi](https://github.com/ngtiendat1105/Rag/pull/13) | ✅ | ☐ | ☐ |
-| 11 | **Đóng góp vào dự án và Workshop** | Em phụ trách phần giao diện của các luồng nhập OTP, đặt câu hỏi và mở nguồn. Đây cũng là các tình huống được dùng để đối chiếu với bài thực hành của nhóm. [Workshop của nhóm]({{< relref "/5-Workshop/" >}}) | ☐ | ✅ | ☐ |
-| 12 | **Tổng thể** | Em đã hoàn thành các thay đổi chính của giao diện chat và bảng nguồn. Em cần thêm thời gian kiểm thử với backend thật trên môi trường triển khai. | ✅ | ☐ | ☐ |
+Ở [tuần cuối]({{< relref "/1-Worklog/1.12-Week12/" >}}), em sửa lỗi phản hồi trên từng câu trả lời của Legal AI. Em đã thử bấm thích, không thích và gửi lại sau khi gặp lỗi. Các thao tác đều hoạt động trên máy với API mô phỏng. Tuy vậy, Amplify Preview lại báo lỗi khi build [bản sửa này](https://github.com/ngtiendat1105/Rag/pull/13).
 
-### Cần cải thiện
+Qua lần đó, em nhận ra câu “em đã kiểm tra rồi” vẫn để lại nhiều thắc mắc cho người nhận bàn giao. Bây giờ, khi mô tả kết quả, em muốn người đọc biết em đã thử thao tác nào, dùng dữ liệu gì và còn bước nào cần kiểm tra trên môi trường thật.
 
-- **Kiểm thử trên môi trường triển khai.** Em đã kiểm tra giao diện với API mô phỏng ở các độ rộng từ 320 đến 1440 px. Bước tiếp theo là kiểm tra lại luồng đăng nhập, hỏi đáp và mở nguồn trên môi trường thử nghiệm có backend thật. [PR kiểm thử giao diện](https://github.com/ngtiendat1105/Rag/pull/9)
-- **Theo dõi lỗi build.** Với PR sửa phản hồi, em đã kiểm tra luồng trên máy, còn Amplify Preview báo lỗi build. Lần sau, em sẽ lưu thông báo lỗi kèm commit và ghi rõ bước nào đã chạy thành công để nhóm dễ tiếp tục kiểm tra. [Nhật ký tuần 12]({{< relref "/1-Worklog/1.12-Week12/" >}})
+### Những việc em làm tốt
+
+**Để ý đến cách người dùng nhập câu hỏi.** Khi gõ tiếng Việt, người dùng có thể nhấn Enter để hoàn tất một từ trong lúc bộ gõ vẫn đang xử lý. Em đã chỉnh [ô nhập trong Chat Workspace](https://github.com/ngtiendat1105/Rag/pull/5) để câu hỏi không bị gửi đi giữa chừng. Đây là thay đổi nhỏ mà em thấy có ích mỗi khi soạn một câu hỏi dài.
+
+**Giúp người đọc kiểm tra câu trả lời.** Với [bảng nguồn](https://github.com/ngtiendat1105/Rag/pull/8), em quan tâm đến việc người đọc có thể tìm lại đúng đoạn văn bản mà trợ lý vừa nhắc tới. Em dùng React và TypeScript để hiển thị đoạn trích, hỗ trợ sao chép và mở tài liệu. Sau đó, em kiểm tra lại các thao tác bằng bàn phím và trên màn hình nhỏ.
+
+### Em tự đánh giá ra sao?
+
+| Nhóm kỹ năng | Mức tự đánh giá | Căn cứ |
+| --- | --- | --- |
+| Lập trình và xử lý lỗi | Tốt | Em sửa được lỗi phản hồi theo từng tin nhắn và kiểm tra cả trường hợp gửi lại. |
+| Chủ động học và thử nghiệm | Tốt | Em tìm hiểu cách Amplify đóng gói ứng dụng Next.js và [kiểm tra đầu ra của bản build](https://github.com/ngtiendat1105/Rag/pull/6) trên máy. |
+| Phối hợp với nhóm | Khá | Em cần trao đổi sớm hơn với người phụ trách API về trường hợp có đoạn trích nhưng thiếu đường dẫn xem trước. |
+| Ghi chép và bàn giao | Khá | Em đã tổng hợp kịch bản demo và các pull request, nhưng vẫn cần ghi kết quả ngay sau mỗi lần thử. |
+
+### Việc em sẽ làm ở dự án tiếp theo
+
+Em sẽ chọn một luồng ngắn để kiểm tra ngay khi có bản triển khai đầu tiên. Với Legal AI, em sẽ đăng nhập bằng OTP, gửi một câu hỏi rồi mở tài liệu được trích dẫn. Em sẽ nhờ một bạn trong nhóm chạy lại theo hướng dẫn của em. Nếu bạn phải hỏi thêm ở bước nào, đó là chỗ em cần bổ sung vào tài liệu.
